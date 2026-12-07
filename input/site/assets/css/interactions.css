@@ -1,0 +1,160 @@
+/* Micro-interações — usam a mesma unidade proporcional (--u) do layout */
+@property --ch{syntax:"<length>";inherits:true;initial-value:0px}
+:root{--ease:cubic-bezier(.7,0,.2,1);--ease-out:cubic-bezier(.16,1,.3,1)}
+
+:focus-visible{outline:2px solid var(--orange);outline-offset:calc(3*var(--u))}
+button.copy{font:inherit;text-transform:inherit;text-align:left;color:inherit;font-weight:500;display:block;margin-bottom:calc(14*var(--u))}
+
+/* ---- 1. texto "roll" (letra a letra) em links e botões ---- */
+.roll{display:inline-flex;overflow:hidden;vertical-align:top;white-space:pre}
+.roll .c{display:inline-block;position:relative;white-space:pre;
+  transition:transform .7s var(--ease);transition-delay:calc(var(--i)*14ms)}
+.roll .c::after{content:attr(data-c);position:absolute;left:0;top:100%}
+[data-roll]:hover .roll .c,[data-roll]:focus-visible .roll .c{transform:translateY(-100%)}
+
+/* ---- 2. botões: preenchimento que sobe com topo curvo + magnético ---- */
+.mbtn{position:relative;overflow:hidden;isolation:isolate;
+  transition:color .5s var(--ease),border-color .5s var(--ease)}
+.mbtn::before{content:"";position:absolute;left:0;right:0;top:-1px;bottom:-1px;z-index:-1;
+  background:var(--wipe,var(--ink));border-radius:0;
+  transform:translateY(105%);transition:transform .6s var(--ease),border-radius .6s var(--ease)}
+.mbtn:hover::before,.mbtn:focus-visible::before{transform:translateY(0);border-radius:0}
+.mbtn[data-wipe=cream]{--wipe:var(--cream)}
+.mbtn[data-wipe=orange]{--wipe:var(--orange)}
+.mbtn[data-wipe=ink]{--wipe:var(--ink)}
+.btn.fill:hover{border-color:var(--orange)}
+.btn:not(.fill):hover{color:var(--cream)}
+
+/* ---- 3. CTA "Let's talk": seta atravessa o botão ---- */
+.look h2 a.cta{display:inline-block}
+.arw{display:inline-block;position:relative;overflow:hidden;width:calc(44*var(--u));height:calc(28*var(--u));
+  margin-left:calc(6*var(--u));vertical-align:calc(-2*var(--u))}
+.arw svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .7s var(--ease)}
+.arw svg+svg{transform:translateX(-130%)}
+a.cta:hover .arw svg:first-child{transform:translateX(130%)}
+a.cta:hover .arw svg+svg{transform:translateX(0)}
+
+/* ---- 4. setas dos contadores ---- */
+.pager button{transition:opacity .3s}
+
+/* ---- 5. cards de empreendimento ---- */
+.home .ph img,.fig .ph img{transition:transform 1.4s var(--ease-out)}
+.home:hover .ph img,.fig:hover .ph img{transform:scale(1.06)}
+.home .ph{transition:filter .6s var(--ease)}
+.list:hover .home:not(:hover) .ph{filter:grayscale(1)}
+
+/* ---- 6. carrossel: chanfro cresce no hover ---- */
+.fig .ph{--ch:0px;transition:--ch .7s var(--ease-out);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%)}
+.fig:hover .ph{--ch:calc(76*var(--u))}
+.fig h3,.fig p{transition:transform .7s var(--ease-out)}
+.fig:hover h3{transform:translateX(calc(8*var(--u)))}
+.fig:hover p{transform:translateX(calc(8*var(--u)))}
+
+/* ---- 7. revelar ao rolar ---- */
+.js .rv{opacity:0;transform:translateY(calc(34*var(--u)));
+  transition:opacity .9s var(--ease-out),transform 1.2s var(--ease-out);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+.js .home.rv{transition:opacity .9s var(--ease-out),transform 1.2s var(--ease-out)}
+.hero{overflow:hidden}
+.hero .ph{transform:translate3d(0,var(--hy,0),0) scale(1.08);transform-origin:50% 0;transition:transform 2s var(--ease-out)}
+.js .hero:not(.go) .ph{transform:scale(1.16)}
+.band p{transform:translate3d(var(--bx,0),0,0);will-change:transform}
+
+/* ---- 8. copiar e-mail ---- */
+button.copy{position:relative;cursor:pointer}
+button.copy.done .roll{opacity:0}
+button.copy::after{content:"Copied";position:absolute;left:0;top:0;color:var(--orange);opacity:0;transform:translateY(60%);
+  transition:opacity .3s,transform .5s var(--ease-out)}
+button.copy.done::after{opacity:1;transform:none}
+
+/* ---- 9. cursor ---- */
+.cursor{position:fixed;left:0;top:0;width:0;height:0;z-index:600;pointer-events:none;display:none;mix-blend-mode:exclusion}
+.has-cursor .cursor{display:block}
+.cursor .cd{position:absolute;left:0;top:0;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border-radius:50%;background:#F5F5ED;
+  transition:opacity .3s}
+.cursor.cw{mix-blend-mode:normal}
+.cursor .cl{position:absolute;left:22px;top:0;transform:translateY(-50%);font-size:12px;line-height:16px;letter-spacing:.05em;text-transform:uppercase;
+  color:#F5F5ED;background:#1F1202;padding:4px;opacity:0;transition:opacity .4s;white-space:nowrap}
+.cursor.view .cl{opacity:1}
+.cursor.hide .cl{opacity:0}
+.cursor.hide .cd{opacity:0}
+/* botão Contact us do menu: texto em roll + cor sobe */
+.nav .btn-out{--wipe:var(--cream);transition:color .5s var(--ease),border-color .5s var(--ease)}
+.nav.dark .btn-out{--wipe:var(--ink)}
+.nav .btn-out:hover,.nav .btn-out:focus-visible{background:transparent;color:var(--ink);border-color:var(--cream)}
+.nav.dark .btn-out:hover,.nav.dark .btn-out:focus-visible{background:transparent;color:var(--cream);border-color:var(--ink)}
+.navfix .btn-out:hover,.navfix .btn-out:focus-visible{background:transparent;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+
+/* ---- grupos: ao dar hover em um, os demais ficam a 32% ---- */
+.ng,.fl{transition:opacity .4s var(--ease)}
+.nav:has(.ng:hover) .ng:not(:hover),.nav:has(.ng:focus-visible) .ng:not(:focus-visible){opacity:.32}
+.foot:has(.fl:hover) .fl:not(:hover){opacity:.32}
+
+/* ---- seta "scroll down" ---- */
+.scroll .dn{flex:none;width:calc(16*var(--u));height:calc(16*var(--u));animation:nudge 1.8s var(--ease) infinite}
+@keyframes nudge{0%,100%{transform:translateY(calc(-2*var(--u)))}50%{transform:translateY(calc(3*var(--u)))}}
+
+
+/* ---- contadores: barra de progresso (timer de 10s) ---- */
+.pager .rule::after{content:"";position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--rc,var(--ink));transform:scaleX(0);transform-origin:left}
+.pager .rule.run::after{animation:prog 10s linear forwards}
+.pager .rule.paused::after{animation-play-state:paused}
+@keyframes prog{to{transform:scaleX(1)}}
+.pager .arrows:has(button:hover) button:not(:hover){opacity:.32}
+.stat,.qin{transition:opacity .45s var(--ease-out),transform .6s var(--ease-out)}
+.sw-out{opacity:0;transform:translateY(calc(-14*var(--u)))}
+.sw-pre{opacity:0;transform:translateY(calc(14*var(--u)));transition:none!important}
+
+/* ---- faixa grande: pinada, desliza na horizontal ---- */
+@media (prefers-reduced-motion:reduce){
+  .band{height:auto!important}.band .pin{position:static;height:auto;padding:calc(64*var(--u)) 0}
+  .band p{white-space:normal;font-size:calc(96*var(--fu));transform:none!important}
+}
+
+/* ---- First Look: dropdowns ---- */
+.dd{position:relative;display:inline-block}
+.dd u{cursor:pointer}
+.dd ul{position:absolute;left:0;top:calc(100% + 14*var(--u));min-width:calc(220*var(--u));z-index:10;background:var(--cream);color:var(--ink);
+  list-style:none;padding:calc(6*var(--u)) 0;font-size:calc(16*var(--fu));line-height:calc(20*var(--fu));font-weight:500;letter-spacing:0;word-spacing:0;
+  white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(calc(-8*var(--u)));
+  transition:opacity .3s var(--ease),transform .5s var(--ease-out),visibility 0s .5s}
+.dd.open ul{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd li{padding:calc(12*var(--u)) calc(20*var(--u));cursor:pointer;display:flex;align-items:center;gap:calc(10*var(--u));transition:background .25s}
+.dd li::before{content:"";width:calc(5*var(--u));height:calc(5*var(--u));border-radius:50%;background:var(--orange);opacity:0;transition:opacity .25s}
+.dd li:hover,.dd li:focus-visible{background:var(--ink-8);outline:0}
+.dd li[aria-selected=true]::before{opacity:1}
+.look h2 input.mail{font:inherit;letter-spacing:inherit;word-spacing:inherit;text-transform:inherit;color:var(--cream);background:transparent;
+  border:0;border-bottom:1px solid var(--cream);border-radius:0;padding:0;outline:0;width:calc(330*var(--u));max-width:100%;vertical-align:baseline;
+  caret-color:var(--orange)}
+@supports (field-sizing:content){.look h2 input.mail{field-sizing:content;width:auto;min-width:calc(330*var(--u))}}
+.look h2 input.mail::placeholder{color:var(--cream-32);opacity:1}
+.look h2 input.mail:focus{border-bottom-color:var(--orange)}
+.has-cursor .look input{cursor:text}
+.has-cursor [role=button]{cursor:none}
+
+/* ---- carimbo: texto gira ---- */
+.stamp .ring{transform-box:view-box;transform-origin:49px 48px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- sublinhado: não se move no hover; a linha sai para a direita e reaparece vindo da esquerda ---- */
+.dd u{text-decoration:none;position:relative;display:inline-block}
+.dd u::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:1px;background:currentColor;transform-origin:0 50%}
+.dd u:hover::after,.dd.open u::after{animation:ulsweep .95s var(--ease) 1}
+@keyframes ulsweep{
+  0%{transform:scaleX(1);transform-origin:100% 50%}
+  46%{transform:scaleX(0);transform-origin:100% 50%}
+  47%{transform:scaleX(0);transform-origin:0 50%}
+  100%{transform:scaleX(1);transform-origin:0 50%}}
+
+/* carrossel: arrastando */
+.track{scroll-snap-type:none!important;overscroll-behavior-x:contain}
+.track.drag{cursor:grabbing;user-select:none}
+.track.drag *{pointer-events:none}
+
+.cursor.cw.ondk .cl{background:#F5F5ED;color:#1F1202}
