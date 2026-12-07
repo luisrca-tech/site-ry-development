@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/home/hero/Hero'
+import { Why } from '@/components/site/home/why/Why'
 import { metadataPara } from '@/lib/naranja/metadata'
 
 export const metadata = metadataPara('/')
@@ -10,6 +11,7 @@ export default function Home() {
       <div className="page">
         <div className="pg on" id="home-3" data-fx="3">
           <Hero />
+          <Why />
         </div>
       </div>
       <SmoothScroll />
