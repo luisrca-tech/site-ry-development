@@ -30,20 +30,29 @@ function Roll({ texto }: { texto: string }) {
 function Nav({
   fixo,
   visivel,
+  armado,
+  rolagem = 0,
   caminho,
   onMenu,
   botaoRef,
 }: {
   fixo?: boolean
   visivel?: boolean
+  armado?: boolean
+  rolagem?: 0 | 1 | 2 | 3
   caminho: string
   onMenu: () => void
   botaoRef?: React.Ref<HTMLButtonElement>
 }) {
   const atual = (href: string) => (href !== '#' && href === caminho ? 'page' : undefined)
   const props = fixo ? { 'aria-hidden': !visivel, inert: !visivel } : {}
+  // hero nav: pinned like the sticky hero once the page scrolls, faded out over the hero's end, gone once covered
+  const estado = ['', ' pin', ' pin out', ' pin out gone'][rolagem]
+  const classe = fixo
+    ? `nav navfix${armado ? ' nv' : ''}${visivel ? ' show' : ''}`
+    : `nav nv${estado}`
   return (
-    <header className={fixo ? `nav navfix nv${visivel ? ' show' : ''}` : 'nav nv'} {...props}>
+    <header className={classe} {...props}>
       <Link className="logo" href="/" aria-label="Ry Development">
         <LogoSvg />
       </Link>
@@ -83,6 +92,8 @@ export function Header() {
   const caminho = usePathname()
   const [aberto, setAberto] = useState(false)
   const [fixoVisivel, setFixoVisivel] = useState(false)
+  const [fixoArmado, setFixoArmado] = useState(false)
+  const [rolagem, setRolagem] = useState<0 | 1 | 2 | 3>(0)
   const botao = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
   const cursorPonto = useRef<HTMLDivElement>(null)
@@ -117,7 +128,17 @@ export function Header() {
   }, [aberto, fechar])
 
   useEffect(() => {
-    const aoRolar = () => setFixoVisivel(window.scrollY > window.innerHeight * 0.9)
+    let ultimo = window.scrollY
+    const aoRolar = () => {
+      const y = window.scrollY
+      const h = window.innerHeight
+      const estado = y > h * 1.25 ? 3 : y >= h * 0.9 ? 2 : y > 0 ? 1 : 0
+      setRolagem(estado)
+      if (estado === 3) setFixoArmado(true)
+      // fixed nav: slides in on scroll-up once past the hero, out on scroll-down
+      setFixoVisivel(y > h && y < ultimo)
+      ultimo = y
+    }
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
     return () => window.removeEventListener('scroll', aoRolar)
@@ -156,7 +177,7 @@ export function Header() {
 
   return (
     <>
-      <Nav caminho={caminho} onMenu={abrir} botaoRef={botao} />
+      <Nav rolagem={rolagem} caminho={caminho} onMenu={abrir} botaoRef={botao} />
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <symbol id="slash" viewBox="0 0 8 16">
           <path d="M7 0 1 16" stroke="#FF5A18" strokeWidth="2" fill="none" />
@@ -198,7 +219,7 @@ export function Header() {
       <div className="cursor cw" aria-hidden="true" ref={cursorRotulo} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
         <span className="cl" />
       </div>
-      <Nav fixo visivel={fixoVisivel} caminho={caminho} onMenu={abrir} />
+      <Nav fixo visivel={fixoVisivel} armado={fixoArmado} caminho={caminho} onMenu={abrir} />
     </>
   )
 }

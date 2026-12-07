@@ -3,6 +3,9 @@
 
 .nav { position: absolute; z-index: 2; left: 0; right: 0; top: 0; padding: calc(14*var(--u)) var(--gm); display: flex; align-items: center; justify-content: space-between; }
 .nav.nv:not(.navfix) { max-width: 1920px; margin-inline: auto; }
+.nav.nv.pin:not(.navfix) { position: fixed; }
+.nav.nv.out:not(.navfix) { opacity: 0; pointer-events: none; }
+.nav.nv.gone:not(.navfix) { display: none; }
 .logo { display: flex; align-items: flex-start; gap: calc(8*var(--u)); color: var(--cream); }
 .nav ul { list-style: none; display: flex; gap: calc(32*var(--u)); position: absolute; left: var(--c5); transform: none; font-size: calc(14*var(--fu)); font-weight: 400; text-transform: uppercase; }
 .logo-svg { display: block; height: calc(26*var(--u)); width: auto; }
