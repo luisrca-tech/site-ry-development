@@ -1,4 +1,5 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
+import { Band } from '@/components/site/home/band/Band'
 import { Hero } from '@/components/site/home/hero/Hero'
 import { Stack } from '@/components/site/home/stack/Stack'
 import { Why } from '@/components/site/home/why/Why'
@@ -14,6 +15,7 @@ export default function Home() {
           <Hero />
           <Why />
           <Stack />
+          <Band />
         </div>
       </div>
       <SmoothScroll />
