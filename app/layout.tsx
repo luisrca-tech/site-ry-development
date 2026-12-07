@@ -4,6 +4,7 @@ import { EfeitosDeTroca } from '@/components/naranja/EfeitosDeTroca'
 import { HashRedirect } from '@/components/naranja/HashRedirect'
 import { Tracking } from '@/components/naranja/Tracking'
 import { TrackingNoscript } from '@/components/naranja/TrackingNoscript'
+import { Header } from '@/components/site/layout/header/Header'
 import { envPublico } from '@/lib/naranja/env'
 import { ambiente, metadataPara } from '@/lib/naranja/metadata'
 import { planoDeTracking } from '@/lib/naranja/tracking'
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#conteudo" className="nw-pular">
           Pular para o conteúdo
         </a>
+        <Header />
         <div id="conteudo">{children}</div>
         <EfeitosDeTroca />
         <HashRedirect mapa={hashes} />

@@ -1,0 +1,204 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { focoPreso } from '@/lib/naranja/foco'
+import { LogoSvg } from './Logo'
+import './header.css'
+
+const LINKS = [
+  { href: '#', rotulo: 'Investors' },
+  { href: '#', rotulo: 'Buyers' },
+  { href: '/portfolio', rotulo: 'Portfolio' },
+]
+const CONTATO = { href: '#', rotulo: 'Contact us' }
+
+function Roll({ texto }: { texto: string }) {
+  return (
+    <span className="roll" aria-hidden="true">
+      {Array.from(texto).map((c, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: static label, index is the stagger
+        <span className="c" data-c={c} style={{ '--i': i } as React.CSSProperties} key={i}>
+          {c}
+        </span>
+      ))}
+    </span>
+  )
+}
+
+function Nav({
+  fixo,
+  visivel,
+  caminho,
+  onMenu,
+  botaoRef,
+}: {
+  fixo?: boolean
+  visivel?: boolean
+  caminho: string
+  onMenu: () => void
+  botaoRef?: React.Ref<HTMLButtonElement>
+}) {
+  const atual = (href: string) => (href !== '#' && href === caminho ? 'page' : undefined)
+  const props = fixo ? { 'aria-hidden': !visivel, inert: !visivel } : {}
+  return (
+    <header className={fixo ? `nav navfix nv${visivel ? ' show' : ''}` : 'nav nv'} {...props}>
+      <Link className="logo" href="/" aria-label="Ry Development">
+        <LogoSvg />
+      </Link>
+      <ul className="nvl">
+        {LINKS.map((l) => (
+          <li key={l.rotulo}>
+            <Link
+              className="ng"
+              href={l.href}
+              data-roll=""
+              aria-label={l.rotulo}
+              aria-current={atual(l.href)}
+            >
+              <Roll texto={l.rotulo} />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <Link className="ng nct" href={CONTATO.href} data-roll="" aria-label="Contact us">
+        <Roll texto={CONTATO.rotulo} />
+      </Link>
+      <button
+        type="button"
+        className="nmenu"
+        data-menu=""
+        aria-label="Open menu"
+        ref={botaoRef}
+        onClick={onMenu}
+      >
+        Menu
+      </button>
+    </header>
+  )
+}
+
+export function Header() {
+  const caminho = usePathname()
+  const [aberto, setAberto] = useState(false)
+  const [fixoVisivel, setFixoVisivel] = useState(false)
+  const botao = useRef<HTMLButtonElement>(null)
+  const menu = useRef<HTMLDivElement>(null)
+  const cursorPonto = useRef<HTMLDivElement>(null)
+  const cursorRotulo = useRef<HTMLDivElement>(null)
+
+  const fechar = useCallback((devolverFoco: boolean) => {
+    setAberto(false)
+    if (devolverFoco) botao.current?.focus({ preventScroll: true })
+  }, [])
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: closes on every route change
+  useEffect(() => {
+    setAberto(false)
+  }, [caminho])
+
+  useEffect(() => {
+    const html = document.documentElement
+    html.classList.toggle('menu-open', aberto)
+    if (!aberto) return
+    menu.current?.querySelector<HTMLElement>('.mclose')?.focus({ preventScroll: true })
+    const antes = html.style.overflow
+    html.style.overflow = 'hidden'
+    const aoTeclar = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') fechar(true)
+    }
+    document.addEventListener('keydown', aoTeclar)
+    return () => {
+      html.style.overflow = antes
+      html.classList.remove('menu-open')
+      document.removeEventListener('keydown', aoTeclar)
+    }
+  }, [aberto, fechar])
+
+  useEffect(() => {
+    const aoRolar = () => setFixoVisivel(window.scrollY > window.innerHeight * 0.9)
+    aoRolar()
+    window.addEventListener('scroll', aoRolar, { passive: true })
+    return () => window.removeEventListener('scroll', aoRolar)
+  }, [])
+
+  useEffect(() => {
+    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return
+    const html = document.documentElement
+    html.classList.add('has-cursor')
+    const mover = (e: MouseEvent) => {
+      const t = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`
+      if (cursorPonto.current) cursorPonto.current.style.transform = t
+      if (cursorRotulo.current) cursorRotulo.current.style.transform = t
+    }
+    window.addEventListener('mousemove', mover, { passive: true })
+    return () => {
+      window.removeEventListener('mousemove', mover)
+      html.classList.remove('has-cursor')
+    }
+  }, [])
+
+  const prender = (e: KeyboardEvent) => {
+    if (e.key !== 'Tab') return
+    const focaveis = [...(menu.current?.querySelectorAll<HTMLElement>('a[href], button') ?? [])]
+    const destino = focoPreso(
+      focaveis.length,
+      focaveis.indexOf(document.activeElement as HTMLElement),
+      e.shiftKey,
+    )
+    if (destino === null) return
+    e.preventDefault()
+    focaveis[destino]?.focus()
+  }
+
+  const abrir = () => setAberto(true)
+
+  return (
+    <>
+      <Nav caminho={caminho} onMenu={abrir} botaoRef={botao} />
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <symbol id="slash" viewBox="0 0 8 16">
+          <path d="M7 0 1 16" stroke="#FF5A18" strokeWidth="2" fill="none" />
+        </symbol>
+        <symbol id="arr-l" viewBox="0 0 20 20">
+          <path d="M17 10H3m6-6-6 6 6 6" stroke="currentColor" strokeWidth="1.4" fill="none" />
+        </symbol>
+        <symbol id="arr-r" viewBox="0 0 20 20">
+          <path d="M3 10h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="1.4" fill="none" />
+        </symbol>
+      </svg>
+      {/* biome-ignore lint/a11y/noStaticElementInteractions: Tab trap only; Esc and the close button close the menu */}
+      <div className="mnav" id="mnav" aria-hidden={!aberto} ref={menu} onKeyDown={prender}>
+        <div className="mtop">
+          <span className="logo">
+            <LogoSvg />
+          </span>
+          <button type="button" className="mclose" data-menu-close="" onClick={() => fechar(true)}>
+            Close
+          </button>
+        </div>
+        <ul>
+          {[...LINKS, CONTATO].map((l) => (
+            <li key={l.rotulo}>
+              <Link href={l.href} aria-current={l.href === caminho ? 'page' : undefined}>
+                {l.rotulo}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="minfo">
+          <span>15 Central Ave, Suite 202, Jersey City, NJ 07306</span>
+          <span>(201) 000-0000</span>
+        </div>
+      </div>
+      <div className="cursor" aria-hidden="true" ref={cursorPonto} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
+        <span className="cd" />
+      </div>
+      <div className="cursor cw" aria-hidden="true" ref={cursorRotulo} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
+        <span className="cl" />
+      </div>
+      <Nav fixo visivel={fixoVisivel} caminho={caminho} onMenu={abrir} />
+    </>
+  )
+}
