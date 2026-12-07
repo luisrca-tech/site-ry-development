@@ -1,14 +1,18 @@
+import { SmoothScroll } from '@/components/naranja/SmoothScroll'
+import { Hero } from '@/components/site/home/hero/Hero'
 import { metadataPara } from '@/lib/naranja/metadata'
-import { site } from '@/lib/site/config'
 
 export const metadata = metadataPara('/')
 
-/** Placeholder home: the PORT step replaces it with the ported page. */
 export default function Home() {
   return (
-    <main className="nw-base" data-nw-placeholder="">
-      <h1>{site.marca}</h1>
-      <p>{site.descricao}</p>
-    </main>
+    <div className="wrap">
+      <div className="page">
+        <div className="pg on" id="home-3" data-fx="3">
+          <Hero />
+        </div>
+      </div>
+      <SmoothScroll />
+    </div>
   )
 }
