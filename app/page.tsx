@@ -1,6 +1,7 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Band } from '@/components/site/home/band/Band'
 import { Cta } from '@/components/site/home/cta/Cta'
+import { Fullimg } from '@/components/site/home/fullimg/Fullimg'
 import { Hero } from '@/components/site/home/hero/Hero'
 import { Stack } from '@/components/site/home/stack/Stack'
 import { Why } from '@/components/site/home/why/Why'
@@ -17,6 +18,7 @@ export default function Home() {
           <Why />
           <Stack />
           <Band />
+          <Fullimg />
           <Cta />
         </div>
       </div>
