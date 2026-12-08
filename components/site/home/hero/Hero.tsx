@@ -28,6 +28,8 @@ export function Hero() {
   const [moved, setMoved] = useState(false)
   const [entrou, setEntrou] = useState(false)
   const [revelado, setRevelado] = useState(false)
+  const [fora, setFora] = useState(false)
+  const secao = useRef<HTMLElement>(null)
 
   useEffect(() => {
     if (prefereMenosMovimento()) {
@@ -70,6 +72,19 @@ export function Hero() {
     }
   }, [])
 
+  useEffect(() => {
+    const el = secao.current
+    if (!el) return
+    const atualizar = () => setFora(window.scrollY >= el.offsetHeight)
+    atualizar()
+    window.addEventListener('scroll', atualizar, { passive: true })
+    window.addEventListener('resize', atualizar)
+    return () => {
+      window.removeEventListener('scroll', atualizar)
+      window.removeEventListener('resize', atualizar)
+    }
+  }, [])
+
   const rv = revelado ? '' : ` rv${entrou ? ' in' : ''}`
 
   const descer = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -79,7 +94,11 @@ export function Hero() {
   }
 
   return (
-    <section className={`hero${go ? ' go' : ''}`}>
+    <section
+      className={`hero${go ? ' go' : ''}`}
+      ref={secao}
+      style={fora ? { visibility: 'hidden' } : undefined}
+    >
       <div className="ph" style={{ '--hy': '0px' } as CSSProperties}>
         {/* biome-ignore lint/performance/noImgElement: reference markup */}
         <img src="/assets/img/hero-home.jpg" alt="" />
