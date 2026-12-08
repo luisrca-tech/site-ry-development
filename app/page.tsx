@@ -7,6 +7,7 @@ import { Hero } from '@/components/site/home/hero/Hero'
 import { Investors } from '@/components/site/home/investors/Investors'
 import { Stack } from '@/components/site/home/stack/Stack'
 import { Why } from '@/components/site/home/why/Why'
+import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
 
 export const metadata = metadataPara('/')
@@ -24,6 +25,7 @@ export default function Home() {
           <Fullimg />
           <Investors />
           <Build />
+          <Footer />
         </div>
       </div>
       <SmoothScroll />
