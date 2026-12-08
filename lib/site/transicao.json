@@ -9,55 +9,55 @@
       "saida": [
         {
           "alvo": "cobertura",
-          "inicioMs": 0,
-          "atrasoMs": 0,
-          "duracaoMs": 900,
           "easing": "cubic-bezier(0.76, 0, 0.24, 1)",
+          "estilo": {
+            "mixBlendMode": "normal",
+            "backgroundColor": "rgb(31, 18, 2)",
+            "backgroundImage": "none",
+            "transformOrigin": "50% 50%"
+          },
+          "atrasoMs": 0,
+          "inicioMs": 0,
+          "duracaoMs": 900,
           "keyframes": [
             {
-              "offset": 0,
               "easing": "linear",
+              "offset": 0,
               "transform": "translateY(100%)"
             },
             {
-              "offset": 1,
               "easing": "linear",
+              "offset": 1,
               "transform": "none"
             }
-          ],
-          "estilo": {
-            "backgroundColor": "rgb(31, 18, 2)",
-            "backgroundImage": "none",
-            "transformOrigin": "50% 50%",
-            "mixBlendMode": "normal"
-          }
+          ]
         }
       ],
       "entrada": [
         {
           "alvo": "cobertura",
-          "inicioMs": 0,
-          "atrasoMs": 0,
-          "duracaoMs": 1000,
           "easing": "cubic-bezier(0.76, 0, 0.24, 1)",
+          "estilo": {
+            "mixBlendMode": "normal",
+            "backgroundColor": "rgb(31, 18, 2)",
+            "backgroundImage": "none",
+            "transformOrigin": "50% 50%"
+          },
+          "atrasoMs": 0,
+          "inicioMs": 0,
+          "duracaoMs": 1000,
           "keyframes": [
             {
-              "offset": 0,
               "easing": "linear",
+              "offset": 0,
               "transform": "none"
             },
             {
-              "offset": 1,
               "easing": "linear",
+              "offset": 1,
               "transform": "translateY(100%)"
             }
-          ],
-          "estilo": {
-            "backgroundColor": "rgb(31, 18, 2)",
-            "backgroundImage": "none",
-            "transformOrigin": "50% 50%",
-            "mixBlendMode": "normal"
-          }
+          ]
         }
       ]
     }
