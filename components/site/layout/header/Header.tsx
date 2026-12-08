@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { focoPreso } from '@/lib/naranja/foco'
+import { Abertura } from './Abertura'
 import { LogoSvg } from './Logo'
 import './header.css'
 
@@ -33,6 +34,7 @@ function Nav({
   armado,
   rolagem = 0,
   caminho,
+  aberto,
   onMenu,
   botaoRef,
 }: {
@@ -41,6 +43,7 @@ function Nav({
   armado?: boolean
   rolagem?: 0 | 1 | 2 | 3
   caminho: string
+  aberto: boolean
   onMenu: () => void
   botaoRef?: React.Ref<HTMLButtonElement>
 }) {
@@ -78,7 +81,10 @@ function Nav({
         type="button"
         className="nmenu"
         data-menu=""
+        data-nw-menu={fixo ? undefined : 'mnav'}
         aria-label="Open menu"
+        aria-expanded={aberto}
+        aria-controls="mnav"
         ref={botaoRef}
         onClick={onMenu}
       >
@@ -91,6 +97,7 @@ function Nav({
 export function Header() {
   const caminho = usePathname()
   const [aberto, setAberto] = useState(false)
+  const [oculto, setOculto] = useState(true)
   const [fixoVisivel, setFixoVisivel] = useState(false)
   const [fixoArmado, setFixoArmado] = useState(false)
   const [rolagem, setRolagem] = useState<0 | 1 | 2 | 3>(0)
@@ -109,8 +116,16 @@ export function Header() {
     setAberto(false)
   }, [caminho])
 
+  // closed sheet leaves the layout once its 0.7s slide-out ends
+  useEffect(() => {
+    if (aberto) return
+    const t = setTimeout(() => setOculto(true), 700)
+    return () => clearTimeout(t)
+  }, [aberto])
+
   useEffect(() => {
     const html = document.documentElement
+    if (aberto) void menu.current?.offsetHeight
     html.classList.toggle('menu-open', aberto)
     if (!aberto) return
     menu.current?.querySelector<HTMLElement>('.mclose')?.focus({ preventScroll: true })
@@ -173,11 +188,14 @@ export function Header() {
     focaveis[destino]?.focus()
   }
 
-  const abrir = () => setAberto(true)
+  const abrir = () => {
+    setOculto(false)
+    setAberto(true)
+  }
 
   return (
     <>
-      <Nav rolagem={rolagem} caminho={caminho} onMenu={abrir} botaoRef={botao} />
+      <Nav rolagem={rolagem} caminho={caminho} aberto={aberto} onMenu={abrir} botaoRef={botao} />
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
         <symbol id="slash" viewBox="0 0 8 16">
           <path d="M7 0 1 16" stroke="#FF5A18" strokeWidth="2" fill="none" />
@@ -190,7 +208,18 @@ export function Header() {
         </symbol>
       </svg>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: Tab trap only; Esc and the close button close the menu */}
-      <div className="mnav" id="mnav" aria-hidden={!aberto} ref={menu} onKeyDown={prender}>
+      <div
+        className="mnav"
+        id="mnav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        aria-hidden={!aberto}
+        inert={!aberto}
+        hidden={oculto}
+        ref={menu}
+        onKeyDown={prender}
+      >
         <div className="mtop">
           <span className="logo">
             <LogoSvg />
@@ -219,7 +248,15 @@ export function Header() {
       <div className="cursor cw" aria-hidden="true" ref={cursorRotulo} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
         <span className="cl" />
       </div>
-      <Nav fixo visivel={fixoVisivel} armado={fixoArmado} caminho={caminho} onMenu={abrir} />
+      <Nav
+        fixo
+        visivel={fixoVisivel}
+        armado={fixoArmado}
+        caminho={caminho}
+        aberto={aberto}
+        onMenu={abrir}
+      />
+      <Abertura inicial={caminho === '/'} />
     </>
   )
 }
