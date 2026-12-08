@@ -7,9 +7,25 @@ import './hero.css'
 
 export function Hero() {
   const titulo = useRef<HTMLHeadingElement>(null)
+  const secao = useRef<HTMLElement>(null)
   const [go, setGo] = useState(false)
   const [hgo, setHgo] = useState(false)
   const [moved, setMoved] = useState(false)
+
+  useEffect(() => {
+    const el = secao.current
+    if (!el) return
+    const atualiza = () => {
+      el.style.visibility = window.scrollY > el.offsetHeight + 40 ? 'hidden' : ''
+    }
+    atualiza()
+    window.addEventListener('scroll', atualiza, { passive: true })
+    window.addEventListener('resize', atualiza)
+    return () => {
+      window.removeEventListener('scroll', atualiza)
+      window.removeEventListener('resize', atualiza)
+    }
+  }, [])
 
   useEffect(() => {
     if (prefereMenosMovimento()) {
@@ -45,7 +61,7 @@ export function Hero() {
   }, [])
 
   return (
-    <section className={`hero hx${go ? ' go' : ''}`}>
+    <section className={`hero hx${go ? ' go' : ''}`} ref={secao}>
       <div className="ph" style={{ '--hy': '0px' } as CSSProperties}>
         {/* biome-ignore lint/performance/noImgElement: reference markup */}
         <img src="/assets/img/fullimg-new.jpg" alt="" />
