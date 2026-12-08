@@ -1,4 +1,4 @@
-.foot { height: calc(591*var(--u)); background: var(--cream); border-top: 1px solid var(--ink-12); position: relative; }
+.foot { line-height: normal; height: calc(591*var(--u)); background: var(--cream); border-top: 1px solid var(--ink-12); position: relative; }
 .foot .disp { font-weight: 600; letter-spacing: -0.04em; line-height: 1; text-transform: uppercase; }
 .foot h2 { position: absolute; left: var(--x1); top: calc(120*var(--u)); width: var(--w2); font-size: calc(80*var(--fu)); word-spacing: 0.08em; text-wrap: balance; }
 .foot .stamp { position: absolute; left: var(--x1); top: calc(457*var(--u)); width: calc(98*var(--u)); height: calc(96*var(--u)); }
@@ -37,7 +37,7 @@
 #home-3 .foot .stamp { top: auto; bottom: 40px; }
 #home-3 .foot .fbot { top: auto; bottom: 40px; }
 .pg[data-fx="3"] .foot { position: sticky; bottom: 0; z-index: 0; }
-.pg[data-fx="3"] .foot::after { content: ""; position: absolute; inset: 0; background: rgb(0,0,0); opacity: var(--fd,.6); pointer-events: none; z-index: 50; }
+.pg[data-fx="3"] .foot::after { box-sizing: content-box; line-height: normal; content: ""; position: absolute; inset: 0; background: rgb(0,0,0); opacity: var(--fd,.6); pointer-events: none; z-index: 50; }
 @media (min-width: 1024px) { .page .fbot { line-height: 1.4 !important; } }
 
 @media (max-width: 1023px) {
