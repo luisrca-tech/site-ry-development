@@ -75,6 +75,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   text-decoration: underline;
 }
 
+/* Scroll anchoring follows an element that is still coming in and drags the page with it. */
+html[data-smooth-scroll] {
+  overflow-anchor: none;
+}
+
 /* Lightbox */
 .nw-lightbox {
   --nw-lightbox-fade: 350ms;
