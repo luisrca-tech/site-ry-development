@@ -121,9 +121,10 @@ export function Footer() {
     const sec = raiz.current
     if (!sec) return
     const atualizar = () => {
-      const r = sec.getBoundingClientRect()
       const vh = window.innerHeight
-      const p = Math.min(1, Math.max(0, (vh - r.top) / Math.max(1, Math.min(vh, r.height))))
+      const prev = sec.previousElementSibling
+      const topo = prev ? prev.getBoundingClientRect().bottom : sec.getBoundingClientRect().top
+      const p = Math.min(1, Math.max(0, (vh - topo) / Math.max(1, sec.offsetHeight)))
       sec.style.setProperty('--fd', (0.6 * (1 - p)).toFixed(3))
     }
     atualizar()
