@@ -50,7 +50,8 @@
 #home-3 .rel3.relH.xrel .rdesc { bottom: calc(80*var(--vu)); width: var(--w3); height: calc(84*var(--vu)); font-size: calc(20*var(--fu)); line-height: calc(28*var(--fu)); letter-spacing: normal; color: var(--grey); justify-content: flex-end; }
 #home-3 .rel3.relH.xrel .rdesc p { bottom: auto; top: 0; }
 #home-3 .rel3.relH.xrel .rdesc p.on { position: relative; }
-#home-3 .rel3.relH.xrel { position: relative; }
+/* `top` was meant for the sticky version: with `relative` it pushed the section down and opened a gap. */
+#home-3 .rel3.relH.xrel { position: relative; top: 0; }
 .rel3.xrel .rdesc p { text-box: trim-end cap alphabetic; }
 .xrel p { text-wrap: pretty; }
 @media (min-width: 1024px) { .page .xrel .rrow { line-height: 1 !important; } }

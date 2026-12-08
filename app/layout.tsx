@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <TrackingNoscript plano={plano} />
         <a href="#conteudo" className="nw-pular">
-          Pular para o conteúdo
+          Skip to content
         </a>
         <Header />
         <div id="conteudo">{children}</div>

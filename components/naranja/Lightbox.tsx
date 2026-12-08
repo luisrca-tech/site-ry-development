@@ -7,7 +7,8 @@
  * with `data-lightbox` (optional `data-lightbox-src` for the large version). Opens a modal dialog
  * with the group's images, one per distinct source (the copies a looping carousel renders are one
  * image): Esc closes, ←/→ navigate, focus is trapped and returns to the trigger, swipe on touch.
- * Clicks swallowed by a DragRail drag never open it.
+ * Clicks swallowed by a DragRail drag never open it. Opening and closing fade, and the images
+ * cross-fade; with reduced motion every change is instant.
  */
 import {
   type KeyboardEvent as ReactKeyboardEvent,
@@ -20,6 +21,10 @@ import {
 } from 'react'
 import { createPortal } from 'react-dom'
 import { type ItemLightbox as Item, itensUnicos } from '@/lib/naranja/lightbox'
+import { prefereMenosMovimento } from './movimento'
+
+/** Time the closing fade takes before the dialog leaves the page (`--nw-lightbox-fade`). */
+const FADE_MS = 350
 
 function itensDo(grupo: HTMLElement): { itens: Item[]; gatilhos: HTMLElement[] } {
   const gatilhos = [...grupo.querySelectorAll<HTMLElement>('[data-lightbox]')]
@@ -53,7 +58,7 @@ function clickTrigger(e: ReactMouseEvent): HTMLElement | null {
 export function LightboxGroup({
   children,
   className,
-  rotulo = 'Galeria de imagens',
+  rotulo = 'Image gallery',
 }: {
   children: ReactNode
   className?: string
@@ -101,10 +106,20 @@ export function LightboxGroup({
     abrir(alvo)
   }
 
-  const fechar = useCallback(() => {
-    setAberto(null)
-    gatilho.current?.focus({ preventScroll: true })
-  }, [])
+  const [closing, setClosing] = useState(false)
+  const fechar = useCallback(() => setClosing(true), [])
+  useEffect(() => {
+    if (!closing) return
+    const timer = setTimeout(
+      () => {
+        setClosing(false)
+        setAberto(null)
+        gatilho.current?.focus({ preventScroll: true })
+      },
+      prefereMenosMovimento() ? 0 : FADE_MS,
+    )
+    return () => clearTimeout(timer)
+  }, [closing])
 
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: delegates to the marked triggers inside
@@ -122,6 +137,7 @@ export function LightboxGroup({
               itens={aberto.itens}
               indice={aberto.indice}
               rotulo={rotulo}
+              closing={closing}
               aoMudar={(indice) => setAberto((a) => (a ? { ...a, indice } : a))}
               aoFechar={fechar}
             />,
@@ -136,12 +152,14 @@ function LightboxDialog({
   itens,
   indice,
   rotulo,
+  closing,
   aoMudar,
   aoFechar,
 }: {
   itens: Item[]
   indice: number
   rotulo: string
+  closing: boolean
   aoMudar: (i: number) => void
   aoFechar: () => void
 }) {
@@ -200,6 +218,7 @@ function LightboxDialog({
       aria-modal="true"
       aria-label={rotulo}
       className="nw-lightbox"
+      data-closing={closing ? '' : undefined}
       onKeyDown={aoTeclar}
       onPointerDown={(e) => {
         toque.current = { x: e.clientX, y: e.clientY }
@@ -216,7 +235,19 @@ function LightboxDialog({
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: Esc on the dialog closes it */}
       <div className="nw-lightbox__fundo" onClick={aoFechar} data-lightbox-backdrop="" />
       <figure className="nw-lightbox__figura">
-        <img src={item.src} alt={item.alt} draggable={false} />
+        {/* every image stays in place, so a change is a cross-fade and the next one is loaded */}
+        <div className="nw-lightbox__images">
+          {itens.map((it, i) => (
+            <img
+              key={it.src}
+              src={it.src}
+              alt={i === indice ? it.alt : ''}
+              aria-hidden={i === indice ? undefined : true}
+              data-current={i === indice ? '' : undefined}
+              draggable={false}
+            />
+          ))}
+        </div>
         {total > 1 ? (
           <figcaption aria-live="polite">
             {indice + 1} / {total}
@@ -228,7 +259,7 @@ function LightboxDialog({
           <button
             type="button"
             className="nw-lightbox__anterior"
-            aria-label="Imagem anterior"
+            aria-label="Previous image"
             onClick={() => ir(-1)}
           >
             ‹
@@ -236,7 +267,7 @@ function LightboxDialog({
           <button
             type="button"
             className="nw-lightbox__proxima"
-            aria-label="Próxima imagem"
+            aria-label="Next image"
             onClick={() => ir(1)}
           >
             ›
@@ -247,7 +278,7 @@ function LightboxDialog({
         ref={fecharBtn}
         type="button"
         className="nw-lightbox__fechar"
-        aria-label="Fechar"
+        aria-label="Close"
         onClick={aoFechar}
       >
         ×

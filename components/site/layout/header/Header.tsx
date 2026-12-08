@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { focoPreso } from '@/lib/naranja/foco'
+import { Cursor } from '@/components/site/shared/Cursor'
+import { EyebrowScramble } from '@/components/site/shared/EyebrowScramble'
 import { Abertura } from './Abertura'
 import { LogoSvg } from './Logo'
 import './header.css'
@@ -103,8 +105,6 @@ export function Header() {
   const [rolagem, setRolagem] = useState<0 | 1 | 2 | 3>(0)
   const botao = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
-  const cursorPonto = useRef<HTMLDivElement>(null)
-  const cursorRotulo = useRef<HTMLDivElement>(null)
 
   const fechar = useCallback((devolverFoco: boolean) => {
     setAberto(false)
@@ -157,22 +157,6 @@ export function Header() {
     aoRolar()
     window.addEventListener('scroll', aoRolar, { passive: true })
     return () => window.removeEventListener('scroll', aoRolar)
-  }, [])
-
-  useEffect(() => {
-    if (!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return
-    const html = document.documentElement
-    html.classList.add('has-cursor')
-    const mover = (e: MouseEvent) => {
-      const t = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`
-      if (cursorPonto.current) cursorPonto.current.style.transform = t
-      if (cursorRotulo.current) cursorRotulo.current.style.transform = t
-    }
-    window.addEventListener('mousemove', mover, { passive: true })
-    return () => {
-      window.removeEventListener('mousemove', mover)
-      html.classList.remove('has-cursor')
-    }
   }, [])
 
   const prender = (e: KeyboardEvent) => {
@@ -242,12 +226,8 @@ export function Header() {
           <span>(201) 000-0000</span>
         </div>
       </div>
-      <div className="cursor" aria-hidden="true" ref={cursorPonto} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
-        <span className="cd" />
-      </div>
-      <div className="cursor cw" aria-hidden="true" ref={cursorRotulo} style={{ transform: 'translate3d(-100px, -100px, 0px)' }}>
-        <span className="cl" />
-      </div>
+      <Cursor />
+      <EyebrowScramble />
       <Nav
         fixo
         visivel={fixoVisivel}

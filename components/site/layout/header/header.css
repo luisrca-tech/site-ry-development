@@ -31,9 +31,12 @@
 .navfix.show { transform: none; }
 .navfix .logo { color: var(--cream); }
 
-.cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 600; pointer-events: none; display: none; mix-blend-mode: exclusion; }
+.cursor { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 1100; pointer-events: none; display: none; mix-blend-mode: exclusion; }
 .has-cursor .cursor { display: block; }
-.cursor .cd { position: absolute; left: 0; top: 0; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: rgb(245, 245, 237); transition: opacity 0.3s; }
+.cursor .cd { position: absolute; left: 0; top: 0; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: rgb(245, 245, 237); transition: opacity 0.3s, transform 0.35s var(--ease-out); }
+.cursor.press .cd { transform: scale(1.8); }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor :is(input, textarea) { cursor: text !important; }
 .cursor.cw { mix-blend-mode: normal; }
 .cursor .cl { position: absolute; left: 22px; top: 0; transform: translateY(-50%); font-size: 12px; line-height: 16px; letter-spacing: 0.05em; text-transform: uppercase; color: rgb(245, 245, 237); background: rgb(31, 18, 2); padding: 4px; opacity: 0; transition: opacity 0.4s; white-space: nowrap; }
 .cursor.view .cl { opacity: 1; }

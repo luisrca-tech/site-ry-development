@@ -205,31 +205,83 @@ function Pilar({
   ativo: boolean
   aoAtivar: (i: number) => void
 }) {
-  const [ref, fase] = useRevelar<HTMLSpanElement>()
   const [titulo, texto] = PILARES[i]
   return (
     <span
-      className={`pr ai rvh${ativo ? ' act' : ''} ${fase}`.trim()}
-      style={atraso(0)}
-      ref={ref}
+      className={`pr ai${ativo ? ' act' : ''}`}
+      style={{ '--i': i } as CSSProperties}
       onMouseEnter={() => aoAtivar(i)}
+      onClick={() => aoAtivar(i)}
     >
-      <b>{titulo}</b>
-      <small>{texto}</small>
+      <b>
+        <span>{titulo}</span>
+      </b>
+      <small>
+        <span>{texto}</span>
+      </small>
     </span>
   )
 }
 
+const PILLAR_INTERVAL = 2800
+/* the last line finishes rising before the first change */
+const PILLAR_ENTRANCE = 1600
+
+/* The lines rise one after the other, then take turns by themselves; the mouse takes over. */
+function usePillars() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const [entered, setEntered] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [hovered, setHovered] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    if (prefereMenosMovimento() || !('IntersectionObserver' in window)) {
+      setEntered(true)
+      return
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setVisible(Boolean(e?.isIntersecting))
+        if (e?.isIntersecting) setEntered(true)
+      },
+      { threshold: 0.35 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!visible || hovered) return
+    let timer: ReturnType<typeof setTimeout>
+    const next = () => {
+      setActive((i) => (i + 1) % PILARES.length)
+      timer = setTimeout(next, PILLAR_INTERVAL)
+    }
+    timer = setTimeout(next, PILLAR_ENTRANCE + PILLAR_INTERVAL / 2)
+    return () => clearTimeout(timer)
+  }, [visible, hovered])
+
+  return { ref, active, setActive, entered, setHovered }
+}
+
 function Pilares() {
-  const [ativo, setAtivo] = useState(0)
+  const { ref, active, setActive, entered, setHovered } = usePillars()
   return (
     <section className="pil3 pilH">
       <div className="pqrule" />
       <Citacao />
       <Eyebrow>Yes, we thought about where the Christmas tree goes.</Eyebrow>
-      <div className="pils2 actgrp">
+      <div
+        className={`pils2 actgrp${entered ? ' entered' : ''}`}
+        ref={ref}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
         {PILARES.map(([titulo], i) => (
-          <Pilar key={titulo} i={i} ativo={ativo === i} aoAtivar={setAtivo} />
+          <Pilar key={titulo} i={i} ativo={active === i} aoAtivar={setActive} />
         ))}
       </div>
     </section>
@@ -242,7 +294,7 @@ export function Stack() {
       <Lancamentos />
       <Pilares />
       <noscript>
-        <style>{'.stack .rv{opacity:1;transform:none}'}</style>
+        <style>{'.stack .rv{opacity:1;transform:none}.pilH .pr b>span{transform:none}'}</style>
       </noscript>
     </div>
   )
