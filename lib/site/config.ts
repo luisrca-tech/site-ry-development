@@ -25,6 +25,7 @@ export const site: ConfigSite = {
   cores: { fundo: '#151311', texto: '#f6f1ea', destaque: '#ff6a13' },
   paginas: [
     { rota: '/', titulo: 'Início', descricao: 'Site gerado pela esteira de sites da Naranja.' },
+    { rota: '/portfolio', titulo: 'Portfolio', descricao: 'Site gerado pela esteira de sites da Naranja.' },
   ],
   colecoes: [],
   consentimento: {
