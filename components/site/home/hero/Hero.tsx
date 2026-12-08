@@ -75,7 +75,7 @@ export function Hero() {
   useEffect(() => {
     const el = secao.current
     if (!el) return
-    const atualizar = () => setFora(window.scrollY >= el.offsetHeight)
+    const atualizar = () => setFora(window.scrollY > el.offsetHeight)
     atualizar()
     window.addEventListener('scroll', atualizar, { passive: true })
     window.addEventListener('resize', atualizar)
