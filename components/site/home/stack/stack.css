@@ -1,3 +1,4 @@
+.stack { line-height: normal; }
 .stack section { position: relative; }
 .stack .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
 .stack .rv.in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }
@@ -12,7 +13,8 @@
 .rlist { position: absolute; left: var(--col); right: var(--x1); top: calc(120*var(--vu)); border-bottom: 1px solid var(--ink-12); }
 .rrow { display: block; width: 100%; text-align: left; border-top: 1px solid var(--ink-12); height: calc(136*var(--vu)); padding-top: calc(40*var(--vu)); font-size: calc(48*var(--fu)); line-height: calc(55*var(--fu)); font-weight: 400; letter-spacing: -0.04em; cursor: pointer; }
 .rpic { position: absolute; left: var(--x1); top: calc(596*var(--vu)); width: var(--s3); height: calc(184*var(--vu)); background: rgb(207, 200, 185); }
-.rpic .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease-out), clip-path 1s var(--ease); }
+.stack .rpic.ph { position: absolute; }
+.stack .rpic .ph { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease-out), clip-path 1s var(--ease); }
 .rpic .ph.on { opacity: 1; }
 .rdesc { position: absolute; left: var(--col); top: calc(596*var(--vu)); width: var(--w2); font-size: calc(14*var(--fu)); line-height: calc(20*var(--fu)); color: var(--grey); }
 .rdesc p { position: absolute; left: 0; top: 0; opacity: 0; transform: translateY(calc(12*var(--u))); transition: opacity .5s var(--ease-out), transform .8s var(--ease-out); pointer-events: none; }
@@ -64,6 +66,7 @@
 .pilH .pr.act small { opacity: 1; }
 .pilH .pils2 { white-space: nowrap; }
 #home-3 .rel3.relH .rdesc { justify-content: flex-end; }
+#home-3 .rel3.relH .rdesc { letter-spacing: normal; }
 #home-3 .rel3.relH { position: relative; }
 #home-3 .rel3.relH::after { display: none; }
 .pilH .pr small { white-space: normal; flex: 0 1 calc(120*var(--u)); min-width: calc(88*var(--u)); overflow-wrap: break-word; }
