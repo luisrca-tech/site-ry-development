@@ -3,6 +3,7 @@ import { Hero } from '@/components/site/portfolio/hero/Hero'
 import { Featured } from '@/components/site/portfolio/featured/Featured'
 import { Gallery } from '@/components/site/portfolio/gallery/Gallery'
 import { Numbers } from '@/components/site/portfolio/numbers/Numbers'
+import { Cta } from '@/components/site/portfolio/cta/Cta'
 import { metadataPara } from '@/lib/naranja/metadata'
 
 export const metadata = metadataPara('/portfolio')
@@ -16,6 +17,7 @@ export default function Portfolio() {
           <Numbers />
           <Featured />
           <Gallery />
+          <Cta />
         </div>
       </div>
       <SmoothScroll />
