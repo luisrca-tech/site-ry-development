@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/portfolio/hero/Hero'
+import { Featured } from '@/components/site/portfolio/featured/Featured'
 import { Numbers } from '@/components/site/portfolio/numbers/Numbers'
 import { metadataPara } from '@/lib/naranja/metadata'
 
@@ -12,6 +13,7 @@ export default function Portfolio() {
         <div className="pg on" id="home-3" data-page="portfolio" data-fx="3">
           <Hero />
           <Numbers />
+          <Featured />
         </div>
       </div>
       <SmoothScroll />
