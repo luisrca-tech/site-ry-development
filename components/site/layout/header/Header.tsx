@@ -11,11 +11,11 @@ import { LogoSvg } from './Logo'
 import './header.css'
 
 const LINKS = [
-  { href: '#', rotulo: 'Investors' },
-  { href: '#', rotulo: 'Buyers' },
+  { href: '/investors', rotulo: 'Investors' },
+  { href: '/buyers', rotulo: 'Buyers' },
   { href: '/portfolio', rotulo: 'Portfolio' },
 ]
-const CONTATO = { href: '#', rotulo: 'Contact us' }
+const CONTATO = { href: '/contact', rotulo: 'Contact us' }
 
 function Roll({ texto }: { texto: string }) {
   return (
@@ -49,7 +49,7 @@ function Nav({
   onMenu: () => void
   botaoRef?: React.Ref<HTMLButtonElement>
 }) {
-  const atual = (href: string) => (href !== '#' && href === caminho ? 'page' : undefined)
+  const atual = (href: string) => (href === caminho ?'page' : undefined)
   const props = fixo ? { 'aria-hidden': !visivel, inert: !visivel } : {}
   // hero nav: pinned like the sticky hero once the page scrolls, faded out over the hero's end, gone once covered
   const estado = ['', ' pin', ' pin out', ' pin out gone'][rolagem]
