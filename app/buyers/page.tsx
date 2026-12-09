@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/buyers/hero/Hero'
+import { Pil3 } from '@/components/site/buyers/pil3/Pil3'
 import { Xs } from '@/components/site/buyers/xs/Xs'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
@@ -13,6 +14,7 @@ export default function Buyers() {
         <div className="pg on" id="home-3" data-page="buyers" data-fx="3">
           <Hero />
           <Xs />
+          <Pil3 />
           <Footer />
         </div>
       </div>
