@@ -3,6 +3,7 @@ import { Hero } from '@/components/site/project/hero/Hero'
 import { Pjimg } from '@/components/site/project/pjimg/Pjimg'
 import { Pjg } from '@/components/site/project/pjg/Pjg'
 import { Xs } from '@/components/site/project/xs/Xs'
+import { Xs2 } from '@/components/site/project/xs-2/Xs2'
 import { metadataPara } from '@/lib/naranja/metadata'
 
 export const metadata = metadataPara('/project')
@@ -16,6 +17,7 @@ export default function Project() {
           <Pjimg />
           <Xs />
           <Pjg />
+          <Xs2 />
         </div>
       </div>
       <SmoothScroll />

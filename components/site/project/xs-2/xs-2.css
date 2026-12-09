@@ -1,0 +1,40 @@
+.xs.dk.pjmore { position: relative; overflow: hidden; line-height: normal; background: var(--ink); color: var(--cream); height: auto; padding: calc(335*var(--u)) var(--x1) calc(120*var(--u)); }
+.pjmore > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); color: var(--cream); display: flex; align-items: center; gap: calc(16*var(--u)); font-size: calc(14*var(--fu)); font-weight: 500; line-height: calc(16*var(--fu)); text-transform: uppercase; letter-spacing: 0; }
+.pjmore > .eyebrow .sl { flex: 0 0 auto; width: calc(8*var(--u)); height: calc(16*var(--u)); display: block; }
+.pjmore > .xh { position: absolute; left: var(--x3); top: calc(120*var(--u)); width: var(--s9); font-size: calc(80*var(--fu)); line-height: 1; color: var(--cream); word-spacing: 0.08em; text-wrap: balance; }
+.pjmore .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; text-indent: 0; }
+.pjmore .ln > span { display: block; transform: translateY(112%); transition-delay: calc(var(--i,0)*120ms); }
+.pjmore .xh.go .ln > span { transform: none; transition: transform 1.1s var(--ease-out) calc(var(--i,0)*120ms); }
+.pjmore .xh.done .ln { overflow: visible; }
+.pjmore .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
+.pjmore .rv.in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .pjmore .rv { opacity: 1; transform: none; } .pjmore .ln > span { transform: none !important; } }
+
+.pjgrid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gt); align-items: start; }
+.pjgrid .fig2 { flex: 0 0 auto; width: auto; min-width: 0; display: block; }
+.pjgrid .fig2 .ph { position: relative; overflow: hidden; height: auto; aspect-ratio: 427 / 400; background: rgb(207, 200, 185); filter: grayscale(0); transition: filter .6s var(--ease); }
+.pjgrid .fig2 .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) { .pjgrid .fig2:hover .ph img { transform: scale(1.06); } }
+.pjgrid .fig2 .ph.irv { clip-path: inset(0 0 100%); transition: clip-path 1.5s cubic-bezier(.76,0,.24,1) var(--id,0ms), filter .6s var(--ease); }
+.pjgrid .fig2 .ph.irv.iin { clip-path: inset(0); }
+.pjgrid .fig2 .ph.irv img { scale: 1.3; transition: scale 2s cubic-bezier(.16,1,.3,1) var(--id,0ms), transform 1.2s var(--ease-out); }
+.pjgrid .fig2 .ph.irv.iin img { scale: 1; }
+.pjgrid .fig2 figcaption.cap { position: static; display: flex; justify-content: space-between; align-items: baseline; gap: calc(16*var(--u)); margin-top: calc(16*var(--u)); padding: 0; background: none; opacity: 1; transform: none; color: var(--cream); text-transform: uppercase; }
+.pjgrid .fig2 figcaption.cap span { font-size: calc(14*var(--fu)); font-weight: 500; line-height: 1.4; letter-spacing: 0; text-transform: uppercase; color: inherit; text-align: left; }
+.pjgrid .fig2 figcaption.cap span:last-child { text-align: right; }
+
+@media (min-width: 1024px) {
+  .xs.dk.pjmore { padding: calc(var(--sp) + 215*var(--u)) var(--x1) var(--sp); }
+  .pjmore > .xh, .pjmore > .eyebrow { translate: 0 calc(var(--sp) - 120*var(--u)); }
+  .page .pjmore .eyebrow { line-height: 1.4; }
+}
+@media (max-width: 1023px) {
+  .xs.dk.pjmore { padding: var(--gv) var(--gm); display: flex; flex-direction: column; }
+  .pjmore > .eyebrow { position: static; margin-bottom: 28px; }
+  .pjmore > .xh { position: static; width: auto; font-size: 36px; line-height: 1; margin-bottom: 40px; }
+  .pjgrid { grid-template-columns: 1fr; row-gap: 40px; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .pjmore > .xh { font-size: 56px; }
+  .pjgrid { grid-template-columns: 1fr 1fr; row-gap: 56px; }
+}
