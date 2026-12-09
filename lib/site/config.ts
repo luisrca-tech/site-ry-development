@@ -41,6 +41,11 @@ export const site: ConfigSite = {
       "rota": "/buyers",
       "titulo": "Ry Development — Buyers",
       "descricao": "Buy a home designed around how you live. See how Ry Development works with buyers."
+    },
+    {
+      "rota": "/contact",
+      "titulo": "Ry Development — Contact",
+      "descricao": "Have a project in mind? Get in touch with Ry Development."
     }
   ],
   "colecoes": [],
