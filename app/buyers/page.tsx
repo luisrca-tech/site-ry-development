@@ -7,6 +7,7 @@ import { Xpt } from '@/components/site/buyers/xpt/Xpt'
 import { Xs } from '@/components/site/buyers/xs/Xs'
 import { Xpt2 } from '@/components/site/buyers/xpt-2/Xpt2'
 import { Xs3 } from '@/components/site/buyers/xs-3/Xs3'
+import { Look2 } from '@/components/site/buyers/look2/Look2'
 import { Band } from '@/components/site/buyers/band/Band'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
@@ -27,6 +28,7 @@ export default function Buyers() {
           <Band />
           <Xs3 />
           <Xpt2 />
+          <Look2 />
           <Footer />
         </div>
       </div>
