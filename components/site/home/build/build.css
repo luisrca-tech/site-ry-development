@@ -1,0 +1,50 @@
+.build3.buildH { position: relative; height: calc(975*var(--u)); background: var(--cream); line-height: normal; }
+.build3.buildH > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); }
+.build3.buildH .ttl { position: absolute; left: var(--x3); top: calc(120*var(--u)); width: calc(var(--w4) + 1px); font-size: calc(48*var(--fu)); line-height: calc(41*var(--fu)); font-weight: 600; text-transform: uppercase; letter-spacing: -0.04em; word-spacing: 0.08em; text-indent: var(--ind,0); text-wrap: balance; }
+.build3.buildH .ttl * { text-indent: 0; }
+.build3.buildH .ttl .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; text-indent: 0; }
+.build3.buildH .ttl .ln > span { display: block; transform: translateY(112%); transition-delay: calc(var(--i,0)*120ms); }
+.build3.buildH .ttl .ln:first-child > span { padding-left: var(--ind,0); }
+.build3.buildH .ttl.go .ln > span { transform: none; transition: transform 1.1s var(--ease-out) calc(var(--i,0)*120ms); }
+.build3.buildH .ttl.done .ln { overflow: visible; }
+
+.build3.buildH .track { position: absolute; left: 0; right: 0; top: calc(281*var(--u)); display: flex; gap: var(--gt); overflow-x: auto; padding: 0 var(--gm); scrollbar-width: none; cursor: grab; scroll-snap-type: none; scroll-padding-left: var(--x1); overscroll-behavior-x: contain; }
+.build3.buildH .track::after { content: ""; flex: 0 0 auto; width: calc(48*var(--u)); box-sizing: content-box; }
+.build3.buildH .track.drag { cursor: grabbing; user-select: none; }
+.build3.buildH .track.drag * { pointer-events: none; }
+
+.build3.buildH .fig2 { flex: 0 0 auto; width: var(--s3); min-width: 0; scroll-snap-align: start; }
+.build3.buildH .fig2 .ph { position: relative; overflow: hidden; height: calc(400*var(--u)); background: rgb(207, 200, 185); filter: grayscale(0); transition: filter .6s var(--ease); clip-path: none; }
+.build3.buildH .fig2 .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; will-change: transform; transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) { .build3.buildH .fig2:hover .ph img { transform: scale(1.06); } }
+.build3.buildH .fig2 figcaption.cap { display: none; }
+
+.build3.buildH .fig2 .ph.irv img { scale: 1.3; transition: scale 2s cubic-bezier(.16,1,.3,1) var(--id,0ms), transform 1.2s var(--ease-out); }
+.build3.buildH .fig2 .ph.irv.iin img { scale: 1; }
+
+.build3.buildH .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
+.build3.buildH .rv.in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d,0ms); }
+
+@media (min-width: 1024px) {
+  .build3.buildH { height: calc(621*var(--u) + 2*var(--sp)); }
+  .build3.buildH > :nth-child(-n+3) { translate: 0 calc(var(--sp) - 120*var(--u)); }
+  .page .build3.buildH .ttl { line-height: 1 !important; }
+  .page .build3.buildH > .eyebrow { line-height: 1.4 !important; }
+}
+@media (max-width: 1023px) {
+  .build3.buildH { height: auto; padding: var(--gv) 0; }
+  .build3.buildH > .eyebrow { position: static; margin: 0 var(--gm) 24px; }
+  .build3.buildH .ttl { position: static; width: auto; margin: 0 var(--gm) 36px; font-size: 28px; line-height: 1.05; }
+  .build3.buildH .track { position: static; }
+  .build3.buildH .fig2 { width: 72vw; }
+  .build3.buildH .fig2 .ph { height: auto; aspect-ratio: 316 / 400; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .build3.buildH > .eyebrow { margin: 0 var(--gm) 20px; }
+  .build3.buildH .ttl { font-size: 44px; margin: 0 var(--gm) 48px; width: auto; }
+  .build3.buildH .fig2 { width: calc(var(--cw)*3 + var(--gt)*2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .build3.buildH .rv { opacity: 1; transform: none; }
+  .build3.buildH .ttl .ln > span { transform: none !important; }
+}

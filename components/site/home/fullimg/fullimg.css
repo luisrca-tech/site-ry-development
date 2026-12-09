@@ -1,0 +1,11 @@
+.fullimg { line-height: normal; height: calc(720*var(--u)); background: linear-gradient(110deg, rgb(110, 58, 20) 0%, rgb(184, 105, 44) 45%, rgb(90, 70, 54) 100%); }
+.fullimg.ph img { transition: transform 1.4s var(--ease-out); }
+.pg[data-fx="3"] .fullimg img { transform: translate3d(0,var(--py,0px),0) scale(1.18); will-change: transform, translate; animation: 16s ease-in-out 0s infinite alternate none running fxdrift; }
+.pg[data-fx="3"] .fullimg { border-radius: 0 !important; }
+@media (prefers-reduced-motion: reduce) { .fullimg .im { animation: none !important; } }
+@media (max-width: 1023px) { .fullimg { height: 72vw; min-height: 300px; } }
+@media (min-width: 601px) and (max-width: 1023px) { .fullimg { height: 56vw; } }
+@keyframes fxdrift {
+  0% { translate: -1.6% 1.2%; scale: 1; }
+  100% { translate: 1.6% -1.2%; scale: 1.06; }
+}

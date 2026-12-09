@@ -1,0 +1,55 @@
+.pg > :not(.hero) { position: relative; z-index: 1; }
+.pg[data-fx="3"] > :not(.hero):not(.foot) { position: relative; z-index: 1; }
+.xs { position: relative; overflow: hidden; line-height: normal; }
+.xs.cr { background: var(--cream); color: var(--ink); }
+.xs > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); }
+.xs > .xh { position: absolute; left: var(--x3); top: calc(120*var(--u)); width: var(--w4); font-size: calc(80*var(--fu)); line-height: 1; }
+.xnum .eyebrow { display: flex; align-items: center; gap: calc(16*var(--u)); font-size: calc(14*var(--fu)); font-weight: 500; line-height: calc(16*var(--fu)); text-transform: uppercase; letter-spacing: 0; }
+.xnum .eyebrow .sl { flex: 0 0 auto; width: calc(8*var(--u)); height: calc(16*var(--u)); display: block; }
+.xnum .xh { word-spacing: 0.08em; text-wrap: balance; text-indent: var(--ind,0); }
+.xnum .xh * { text-indent: 0; }
+.xnum .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; text-indent: 0; }
+.xnum .ln > span { display: block; transform: translateY(112%); transition-delay: calc(var(--i,0)*120ms); }
+.xnum .xh.go .ln > span { transform: none; transition: transform 1.1s var(--ease-out) calc(var(--i,0)*120ms); }
+.xnum .xh .ln:first-child > span { padding-left: var(--ind,0); }
+.xnum .xh.done .ln { overflow: visible; }
+.xnum .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
+.xnum .rv.in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }
+@media (prefers-reduced-motion: reduce) { .xnum .rv { opacity: 1; transform: none; } .xnum .ln > span { transform: none !important; } }
+.xit { border-top: 1px solid rgba(31, 18, 2, 0.32); padding: calc(24*var(--u)) 0; display: flex; flex-direction: column; gap: calc(24*var(--u)); font-size: calc(24*var(--fu)); line-height: 1.4; }
+.xit em { font-style: normal; font-weight: 500; color: var(--orange); font-size: calc(12*var(--fu)); letter-spacing: normal; text-transform: uppercase; line-height: 1; }
+.xit.big em { font-size: calc(80*var(--fu)); }
+.xit .tx { display: flex; flex-direction: column; gap: calc(24*var(--u)); }
+.xit p { color: var(--ink-64); text-wrap: pretty; }
+.xit em, .xit p { text-box: cap alphabetic; }
+.xg { position: absolute; left: var(--x1); right: var(--x1); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gt); align-items: start; }
+.xnum { height: calc(633*var(--u)); }
+.xnum .xg { top: calc(335*var(--u)); }
+@media (min-width: 1024px) {
+  .xit { font-size: calc(20*var(--fu)); line-height: 1.4; }
+  .page .xit em { line-height: 1.5; }
+  .page .xit.big em { line-height: 1; }
+  .page .xnum .eyebrow { line-height: 1.4; }
+  .xnum { height: calc(601*var(--u)); }
+  #home-3[data-page="portfolio"] .xs.cr.xnum { height: calc(384.6*var(--u) + 2*var(--sp)); }
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(1),
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(2),
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(3) { translate: 0 calc(var(--sp) - 120*var(--u)); }
+}
+@media (min-width: 1440px) { #home-3[data-page="portfolio"] .xs.cr.xnum { height: calc(345.0*var(--u) + 2*var(--sp) + 39.6px); } }
+@media (max-width: 1023px) {
+  .xs { height: auto; padding: var(--gv) var(--gm); display: flex; flex-direction: column; }
+  .xs > .eyebrow { position: static; margin-bottom: 28px; }
+  .xs > .xh { position: static; width: auto; font-size: 36px; line-height: 1; margin-bottom: 40px; }
+  .xit { font-size: 18px; gap: 16px; padding: 18px 0 28px; }
+  .xit em { font-size: 12px; }
+  .xit.big em { font-size: 56px; }
+  .xit .tx { gap: 14px; }
+  .xg { position: static; grid-template-columns: 1fr; row-gap: 0; }
+  .xnum .xg, .xnum { height: auto; }
+}
+@media (min-width: 601px) and (max-width: 1023px) {
+  .xs > .xh { font-size: 56px; }
+  .xg { grid-template-columns: 1fr 1fr; column-gap: var(--gt); }
+  .xit { font-size: 20px; }
+}
