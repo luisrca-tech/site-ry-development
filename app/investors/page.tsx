@@ -4,6 +4,7 @@ import { Fullimg } from '@/components/site/investors/fullimg/Fullimg'
 import { Band } from '@/components/site/investors/band/Band'
 import { Inv } from '@/components/site/investors/inv/Inv'
 import { Xs } from '@/components/site/investors/xs/Xs'
+import { Xs2 } from '@/components/site/investors/xs-2/Xs2'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
 
@@ -19,6 +20,7 @@ export default function Investors() {
           <Inv />
           <Fullimg />
           <Band />
+          <Xs2 />
           <Footer />
         </div>
       </div>
