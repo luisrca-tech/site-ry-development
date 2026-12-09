@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 import './fullimg.css'
 
 const K = 0.15
-const MAX = 25
+const MAX = 0.08
 
 export function Fullimg() {
   const ref = useRef<HTMLDivElement>(null)
@@ -12,16 +12,15 @@ export function Fullimg() {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const img = el.querySelector('img')
-    if (!img) return
     let raf = 0
     const update = () => {
       raf = 0
       const r = el.getBoundingClientRect()
       const vh = window.innerHeight
-      const py = Math.max(-MAX, Math.min(MAX, (vh / 2 - (r.top + r.height / 2)) * K))
-      img.style.setProperty('--py', py.toFixed(1) + 'px')
+      if (r.bottom < -100 || r.top > vh + 100) return
+      const lim = r.height * MAX
+      const py = (r.top + r.height / 2 - vh / 2) * -K
+      el.style.setProperty('--py', Math.max(-lim, Math.min(lim, py)) + 'px')
     }
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update)
