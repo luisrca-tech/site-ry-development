@@ -212,13 +212,13 @@ export function Look2() {
             <span style={vars({ '--i': 0 })}>
               I’m {dd(WHO, who, setWho)} and
             </span>
-          </span>
+          </span>{' '}
           <span className="ln" data-sp="1">
             <span style={vars({ '--i': 1 })}>looking for {dd(BEDS, beds, setBeds)}</span>
-          </span>
+          </span>{' '}
           <span className="ln" data-sp="1">
             <span style={vars({ '--i': 2 })}>within {dd(WHEN, when, setWhen)} Send it</span>
-          </span>
+          </span>{' '}
           <span className="ln">
             <span style={vars({ '--i': 3 })}>
               to{' '}
