@@ -1,6 +1,7 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/investors/hero/Hero'
 import { Fullimg } from '@/components/site/investors/fullimg/Fullimg'
+import { Band } from '@/components/site/investors/band/Band'
 import { Inv } from '@/components/site/investors/inv/Inv'
 import { Xs } from '@/components/site/investors/xs/Xs'
 import { Footer } from '@/components/site/layout/footer/Footer'
@@ -17,6 +18,7 @@ export default function Investors() {
           <Xs />
           <Inv />
           <Fullimg />
+          <Band />
           <Footer />
         </div>
       </div>
