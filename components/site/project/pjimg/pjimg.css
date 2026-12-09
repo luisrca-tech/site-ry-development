@@ -1,0 +1,7 @@
+.ph { position: relative; overflow: hidden; }
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pg > :not(.hero) { position: relative; z-index: 1; }
+.pg[data-fx="3"] img, .pg[data-fx="3"] .ph { border-radius: 0 !important; }
+.pjimg { line-height: normal; height: calc(900*var(--u)); min-height: 300px; position: relative; overflow: hidden; background: rgb(217, 217, 217); }
+.pjimg .ph { position: absolute; inset: 0; }
+@media (max-width: 1023px) { .pjimg { height: 72vw; min-height: 300px; } }
