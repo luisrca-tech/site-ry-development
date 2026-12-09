@@ -1,0 +1,20 @@
+.xpt > .xs.cr { position: relative; overflow: hidden; line-height: normal; background: var(--cream); color: var(--ink); }
+.xpt > .xs.cr > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); color: var(--ink); }
+.xpt > .xs.cr > .xh { position: absolute; left: var(--x3); top: calc(120*var(--u)); width: var(--w4); font-size: calc(80*var(--fu)); line-height: 1; color: var(--ink); }
+.xpt > .xs.cr .xpar { color: var(--ink-64); }
+.xpt > .xs.cr .xr { border-top: 1px solid rgba(31, 18, 2, 0.32); }
+.xpt > .xs.cr .xr .xd p { color: var(--ink-64); }
+.xpt > .xs.cr .xr .xtm { background: var(--ink); }
+
+@media (min-width: 1024px) {
+  .xpt > .xs.cr.xsp.rt .xim { left: var(--x1); }
+  .xpt > .xs.cr.xsp.rt .xpar, .xpt > .xs.cr.xsp.rt .xl { left: var(--x5); }
+  .xpt > .xs.cr.xsp.rt .xl { top: auto; bottom: calc(120*var(--u)); height: auto; }
+  #home-3[data-page="buyers"] .xpt > .xs.cr.xsp.rt { height: calc(263*var(--u) + var(--xph) + 2*var(--sp)); }
+  #home-3[data-page="buyers"] .xpt > .xs.cr.xsp.rt > :nth-child(-n+4) { translate: 0 calc(var(--sp) - 120*var(--u)); }
+  #home-3[data-page="buyers"] .xpt > .xs.cr.xsp.rt > :nth-child(5) { translate: 0 calc(72*var(--u) - var(--sp)); }
+}
+@media (min-width: 1440px) {
+  #home-3[data-page="buyers"] .xpt > .xs.cr.xsp.rt { height: calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px); }
+  #home-3[data-page="buyers"] .xpt > .xs.cr.xsp.rt > :nth-child(5) { translate: 0 calc(72*var(--u) - var(--sp) + 22.5*(var(--u) - 1px)); }
+}
