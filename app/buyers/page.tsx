@@ -5,6 +5,7 @@ import { Pil3 } from '@/components/site/buyers/pil3/Pil3'
 import { Xs2 } from '@/components/site/buyers/xs-2/Xs2'
 import { Xpt } from '@/components/site/buyers/xpt/Xpt'
 import { Xs } from '@/components/site/buyers/xs/Xs'
+import { Band } from '@/components/site/buyers/band/Band'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
 
@@ -21,6 +22,7 @@ export default function Buyers() {
           <Fullimg />
           <Xs2 />
           <Xpt />
+          <Band />
           <Footer />
         </div>
       </div>
