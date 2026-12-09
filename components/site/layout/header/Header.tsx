@@ -76,7 +76,7 @@ function Nav({
           </li>
         ))}
       </ul>
-      <Link className="ng nct" href={CONTATO.href} data-roll="" aria-label="Contact us">
+      <Link className="ng nct" href={CONTATO.href} data-roll="" aria-label="Contact us" aria-current={atual(CONTATO.href)}>
         <Roll texto={CONTATO.rotulo} />
       </Link>
       <button
