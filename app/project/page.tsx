@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/project/hero/Hero'
+import { Look2 } from '@/components/site/project/look2/Look2'
 import { Pjimg } from '@/components/site/project/pjimg/Pjimg'
 import { Pjg } from '@/components/site/project/pjg/Pjg'
 import { Xs } from '@/components/site/project/xs/Xs'
@@ -18,6 +19,7 @@ export default function Project() {
           <Xs />
           <Pjg />
           <Xs2 />
+          <Look2 />
         </div>
       </div>
       <SmoothScroll />
