@@ -73,6 +73,7 @@ export function Footer() {
     const sec = raiz.current
     if (!sec) return
     const alvos = [...sec.querySelectorAll<HTMLElement>('.rv')]
+    sec.querySelector('.stamp')?.classList.add('on')
     const h = titulo.current
     if (prefereMenosMovimento() || !('IntersectionObserver' in window)) {
       for (const el of alvos) el.classList.add('in')

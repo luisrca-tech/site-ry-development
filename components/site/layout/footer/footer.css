@@ -21,7 +21,8 @@
 .foot button.copy.done .roll { opacity: 0; }
 .foot button.copy::after { content: "Copied"; position: absolute; left: 0; top: 0; color: var(--orange); opacity: 0; transform: translateY(60%); transition: opacity .3s, transform .5s var(--ease-out); }
 .foot button.copy.done::after { opacity: 1; transform: none; }
-.stamp .ring { transform-box: view-box; transform-origin: 49px 48px; animation: foot-spin 22s linear infinite; }
+.stamp .ring { transform-box: view-box; transform-origin: 49px 48px; }
+.stamp.on .ring { animation: foot-spin 22s linear infinite; }
 @keyframes foot-spin { 100% { transform: rotate(360deg); } }
 
 .foot .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
