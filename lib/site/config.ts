@@ -36,6 +36,11 @@ export const site: ConfigSite = {
       "rota": "/portfolio",
       "titulo": "Ry Development — Portfolio",
       "descricao": "Browse the Ry Development portfolio: featured and completed projects, with the numbers behind our work."
+    },
+    {
+      "rota": "/buyers",
+      "titulo": "Ry Development — Buyers",
+      "descricao": "Buy a home designed around how you live. See how Ry Development works with buyers."
     }
   ],
   "colecoes": [],
