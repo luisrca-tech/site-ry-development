@@ -40,7 +40,7 @@ h1, h2, .ttl { text-wrap: balance; }
 .cf:focus-within, .cf.open { border-color: var(--cream); }
 .cf.err { border-color: var(--orange); }
 .cf input, .cf textarea, .cs-b { width: 100%; background: none; border: 0px; outline: 0px; padding: 0px; color: var(--cream); font: inherit; font-size: calc(24*var(--fu)); font-weight: 400; line-height: 1.4; letter-spacing: 0px; border-radius: 0px; resize: none; }
-.cf input::placeholder, .cf textarea::placeholder { color: darkgray; opacity: 1; }
+.cf input::placeholder, .cf textarea::placeholder { color: var(--cream); opacity: 1; }
 .cf textarea { overflow: hidden; min-height: 1.4em; padding: calc(16*var(--u)) 0; }
 .cs-b { display: flex; align-items: center; justify-content: space-between; gap: calc(24*var(--u)); text-align: left; cursor: pointer; min-height: calc(64*var(--u)); }
 .cs-b .chev { flex: 0 0 auto; width: calc(24*var(--fu)); height: calc(24*var(--fu)); transition: transform .4s var(--ease); }
