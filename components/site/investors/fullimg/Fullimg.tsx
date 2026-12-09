@@ -9,6 +9,13 @@ export function Fullimg() {
   useEffect(() => {
     const f = ref.current
     if (!f) return
+    // a referência só inicia o fxdrift quando o script mostra a página
+    const img = f.querySelector('img')
+    if (img) {
+      img.style.animation = 'none'
+      void img.offsetWidth
+      img.style.animation = ''
+    }
     const onScroll = () => {
       const r = f.getBoundingClientRect()
       if (r.bottom < -100 || r.top > window.innerHeight + 100) return
