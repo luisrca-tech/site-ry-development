@@ -4,7 +4,7 @@ import { Build } from '@/components/site/home/build/Build'
 import { Cta } from '@/components/site/home/cta/Cta'
 import { Fullimg } from '@/components/site/home/fullimg/Fullimg'
 import { Hero } from '@/components/site/home/hero/Hero'
-import { Investors } from '@/components/site/home/investors/Investors'
+import { Inv } from '@/components/site/home/inv/Inv'
 import { Stack } from '@/components/site/home/stack/Stack'
 import { Why } from '@/components/site/home/why/Why'
 import { Footer } from '@/components/site/layout/footer/Footer'
@@ -23,7 +23,7 @@ export default function Home() {
           <Band />
           <Cta />
           <Fullimg />
-          <Investors />
+          <Inv />
           <Build />
           <Footer />
         </div>
