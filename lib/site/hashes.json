@@ -1,4 +1,8 @@
 {
   "index.html": "/",
-  "portfolio.html": "/portfolio"
+  "buyers.html": "/buyers",
+  "contact.html": "/contact",
+  "investors.html": "/investors",
+  "portfolio.html": "/portfolio",
+  "project.html": "/project"
 }
