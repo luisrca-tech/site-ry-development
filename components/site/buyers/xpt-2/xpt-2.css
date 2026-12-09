@@ -1,6 +1,6 @@
-.xpt > .xs.cr { position: relative; overflow: hidden; line-height: normal; background: var(--cream); color: var(--ink); }
-.xpt > .xs.cr > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); color: var(--ink); }
-.xpt > .xs.cr > .xh { position: absolute; left: var(--x3); top: calc(120*var(--u)); width: var(--w4); font-size: calc(80*var(--fu)); line-height: 1; color: var(--ink); }
+.xpt > .xs.cr { overflow: hidden; line-height: normal; background: var(--cream); color: var(--ink); }
+.xpt > .xs.cr > .eyebrow { color: var(--ink); }
+.xpt > .xs.cr > .xh { color: var(--ink); }
 .xpt > .xs.cr .xpar { color: var(--ink-64); }
 .xpt > .xs.cr .xr { border-top: 1px solid rgba(31, 18, 2, 0.32); }
 .xpt > .xs.cr .xr .xd p { color: var(--ink-64); }
