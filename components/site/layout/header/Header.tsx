@@ -49,7 +49,8 @@ function Nav({
   onMenu: () => void
   botaoRef?: React.Ref<HTMLButtonElement>
 }) {
-  const atual = (href: string) => (href === caminho ?'page' : undefined)
+  const secao = caminho === '/project' ? '/portfolio' : caminho
+  const atual = (href: string) => (href === secao ? 'page' : undefined)
   const props = fixo ? { 'aria-hidden': !visivel, inert: !visivel } : {}
   // hero nav: pinned like the sticky hero once the page scrolls, faded out over the hero's end, gone once covered
   const estado = ['', ' pin', ' pin out', ' pin out gone'][rolagem]
@@ -215,7 +216,7 @@ export function Header() {
         <ul>
           {[...LINKS, CONTATO].map((l) => (
             <li key={l.rotulo}>
-              <Link href={l.href} aria-current={l.href === caminho ? 'page' : undefined}>
+              <Link href={l.href} aria-current={l.href === (caminho === '/project' ? '/portfolio' : caminho) ? 'page' : undefined}>
                 {l.rotulo}
               </Link>
             </li>

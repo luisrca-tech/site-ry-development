@@ -70,7 +70,7 @@
   .nav.nv .nct { display: none; }
   .logo-svg { height: 22px; }
   .nmenu { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; border: 1px solid rgba(245, 245, 237, 0.72); color: var(--cream); font-size: 13px; text-transform: uppercase; letter-spacing: 0; }
-  .mnav { --gm: 16px; display: flex; position: fixed; inset: 0; z-index: 500; background: var(--ink); color: var(--cream); flex-direction: column; padding: 14px var(--gm) var(--gv); transform: translateY(-100%); visibility: hidden; transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.7s; }
+  .mnav { --gm: 16px; display: flex; position: fixed; inset: 0; z-index: 520; background: var(--ink); color: var(--cream); flex-direction: column; padding: 14px var(--gm) var(--gv); transform: translateY(-100%); visibility: hidden; transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.7s; }
   html.menu-open .mnav { transform: none; visibility: visible; transition: transform 0.7s cubic-bezier(0.76, 0, 0.24, 1); }
   .mnav .mtop { display: flex; justify-content: space-between; align-items: center; height: 48px; }
   .mnav .mclose { height: 40px; padding: 0 18px; border: 1px solid rgba(245, 245, 237, 0.72); font-size: 13px; text-transform: uppercase; color: var(--cream); }
