@@ -2,6 +2,7 @@ import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/buyers/hero/Hero'
 import { Fullimg } from '@/components/site/buyers/fullimg/Fullimg'
 import { Pil3 } from '@/components/site/buyers/pil3/Pil3'
+import { Xs2 } from '@/components/site/buyers/xs-2/Xs2'
 import { Xs } from '@/components/site/buyers/xs/Xs'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
@@ -17,6 +18,7 @@ export default function Buyers() {
           <Xs />
           <Pil3 />
           <Fullimg />
+          <Xs2 />
           <Footer />
         </div>
       </div>
