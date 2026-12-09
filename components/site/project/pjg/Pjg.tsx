@@ -19,8 +19,9 @@ export function Pjg() {
   const nextRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const tr = trRef.current
-    if (!tr) return
+    const trilho = trRef.current
+    if (!trilho) return
+    const tr: HTMLDivElement = trilho
     const cnt = cntRef.current
     const prev = prevRef.current
     const next = nextRef.current
