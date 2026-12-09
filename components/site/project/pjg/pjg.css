@@ -1,0 +1,26 @@
+.ph { position: relative; overflow: hidden; }
+.ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pjg { background: var(--cream); padding: calc(120*var(--u)) 0; overflow: hidden; }
+.pjtr { display: flex; gap: var(--gt); overflow-x: auto; scroll-snap-type: x mandatory; padding: 0; scrollbar-width: none; cursor: grab; outline: none; }
+.pjtr.drag { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.pjs { flex: 0 0 auto; width: var(--s10); height: calc(640*var(--u)); scroll-snap-align: center; scroll-snap-stop: always; position: relative; overflow: hidden; background: rgb(207, 200, 185); }
+.pjs .ph { position: absolute; inset: 0; }
+.pjs img { pointer-events: none; user-select: none; }
+.pjbar { margin: calc(40*var(--u)) var(--x1) 0; border-top: 1px solid var(--ink); padding-top: calc(8*var(--u)); display: flex; justify-content: space-between; align-items: flex-start; }
+.pjar { display: flex; gap: calc(12*var(--u)); }
+.pjar button { width: clamp(20px,calc(20*var(--u)),28px); height: clamp(20px,calc(20*var(--u)),28px); color: var(--ink); display: grid; place-items: center; transition: opacity .3s var(--ease); position: relative; }
+.pjar svg { width: 100%; height: 100%; display: block; }
+.pjprev::after, .pjnext::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.pjc { font-size: calc(14*var(--fu)); line-height: 1.4; color: var(--ink); font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) { .pjg { padding: var(--gv) 0; } }
+@media (max-width: 1023px) { .pjtr { padding: 0; } }
+@media (max-width: 1023px) { .pjs { width: calc(100% - 2*var(--gm) - 24px); height: auto; aspect-ratio: 4 / 3; } }
+@media (max-width: 1023px) { .pjbar { margin: 24px var(--gm) 0; } }
+@media (min-width: 601px) and (max-width: 1023px) { .pjs { width: calc(100% - 2*var(--gm) - 48px); } }
+.pjg { --pjpad: min(calc(120*var(--u)),7svh); padding: var(--pjpad) 0; }
+@media (min-width: 1024px) { .pjs { height: min(calc(640*var(--u)),calc(100svh - 2*var(--pjpad) - 96px)); } }
+@media (max-width: 1023px) { .pjg { --pjpad: min(calc(120*var(--u)),6svh,56px); } }
+@media (max-width: 1023px) { .pjs { max-height: calc(100svh - 2*var(--pjpad) - 90px); } }
+@media (hover: hover) and (pointer: fine) { .pjtr { scroll-snap-type: none; } }
+.pjtr.drag { scroll-snap-type: none; }
+@media (min-width: 1024px) { .pjg { --pjpad: min(var(--sp),7svh); } }
