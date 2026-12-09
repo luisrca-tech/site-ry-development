@@ -1,0 +1,369 @@
+/* =========================================================
+   RESPONSIVO — Tablet (768) e Mobile (375)
+   Grid:
+     Desktop ≥1024 ........ 12 col · margem 64→120 · gutter 16→24 (escala fluida a partir de 1440)
+     Tablet 601–1023 ...... 6 col  · margem 32 · gutter 32 · margem vertical 96  (desenhado em 768)
+     Mobile ≤600 .......... 4 col  · margem 16 · gutter 16 · margem vertical 56  (desenhado em 375)
+   ========================================================= */
+.nmenu{display:none}
+.mnav{display:none}
+
+@media (max-width:1023px){
+  html{scroll-behavior:auto}
+  .page,.navfix,.mnav{--u:1px;--fu:1px;--gm:16px;--gt:16px;--gv:56px;--cw:calc((var(--W) - 2*var(--gm) - 3*var(--gt))/4);--cs:calc(var(--cw) + var(--gt));
+    --rail:calc(2*var(--cs))}
+  .page{--W:100cqw}
+  .navfix{--u:1px!important}
+
+  /* ---------- navegação ---------- */
+  .nav{padding:14px var(--gm)}
+  .nav ul,.nav>.btn-out{display:none}
+  .logo-svg{height:22px}
+  .nmenu{display:inline-flex;align-items:center;height:40px;padding:0 18px;border:1px solid rgba(245,245,237,.72);color:var(--cream);font-size:13px;text-transform:uppercase;letter-spacing:0}
+  .mnav{--gm:16px;display:flex;position:fixed;inset:0;z-index:500;background:var(--ink);color:var(--cream);flex-direction:column;padding:14px var(--gm) var(--gv);
+    transform:translateY(-100%);visibility:hidden;transition:transform .7s cubic-bezier(.76,0,.24,1),visibility 0s .7s}
+  html.menu-open .mnav{transform:none;visibility:visible;transition:transform .7s cubic-bezier(.76,0,.24,1)}
+  html.menu-open{overflow:hidden}
+  .mnav .mtop{display:flex;justify-content:space-between;align-items:center;height:48px}
+  .mnav .mclose{height:40px;padding:0 18px;border:1px solid rgba(245,245,237,.72);font-size:13px;text-transform:uppercase;color:var(--cream)}
+  .mnav ul{list-style:none;margin-top:48px;display:grid;gap:4px}
+  .mnav li a{display:block;font-size:clamp(40px,11vw,72px);font-weight:600;letter-spacing:-.04em;line-height:1.05;text-transform:uppercase}
+  .mnav .minfo{margin-top:auto;display:grid;gap:6px;font-size:14px;text-transform:uppercase;color:var(--cream-64)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:560px}
+  .hero h1{font-size:min(9.6vw,12svh)}
+  .hero .hero-t{left:var(--gm);right:var(--gm);bottom:190px}
+  .hero-t .hl{flex-wrap:wrap;gap:0 14px}
+  .hero-t .hw.b{margin-left:auto}
+  .hero .lede{left:var(--gm);right:var(--gm);width:auto;bottom:var(--gv);font-size:12px;line-height:18px}
+  .hero .scroll{display:none}
+
+  /* ---------- Why Ry ---------- */
+  .why{height:auto;min-height:0;display:block;padding:var(--gv) var(--gm)}
+  .why .eyebrow{position:static;margin-bottom:28px}
+  .why h2{margin-left:0;width:auto;font-size:36px;line-height:1}
+  .wbot{display:flex;flex-direction:column;gap:40px;margin-top:48px}
+  .wbot .wl{display:block}
+  .wbot .pager{width:100%}
+  .stat{margin-top:28px}
+  .stat b{font-size:64px}
+  .stat span{max-width:none}
+  .why .copy{width:auto;margin:0;font-size:16px;line-height:24px}
+  .why .copy p+p{margin-top:20px}
+
+  /* ---------- Now releasing ---------- */
+  #home-3 .stack{display:block}
+  #home-3 .homes3{position:relative!important;top:auto!important}
+  #home-3 .rel3.relH{--vu:1px;--fvu:1px;height:auto;padding:var(--gv) var(--gm)}
+  #home-3 .rel3.relH::after{display:none}
+  #home-3 .rel3.relH>.eyebrow{position:static;margin-bottom:28px}
+  #home-3 .rel3.relH .rlist{position:static;border-top:1px solid var(--ink)}
+  #home-3 .rel3.relH .rlist::before{display:none}
+  #home-3 .rel3.relH .rrow,#home-3 .rel3.relH .rrow:first-child{height:auto;padding:18px 0 16px;font-size:30px;line-height:1.05}
+  #home-3 .rel3.relH .rpic{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:4/3;margin-top:32px;bottom:auto}
+  #home-3 .rel3.relH .rdesc{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:96px;margin-top:20px;bottom:auto;font-size:16px;line-height:24px}
+
+  /* ---------- Pilares ---------- */
+  #home-3 .pil3.pilH{height:auto;display:flex;flex-direction:column;padding:var(--gv) var(--gm)}
+  .pilH>*{position:static!important}
+  .pilH>.eyebrow{order:1;margin-bottom:28px}
+  .pilH .pils2{order:2;width:auto;white-space:normal}
+  .pilH .pqrule{order:3;width:100%;margin:56px 0 24px}
+  .pilH .pq{order:4;width:auto;font-size:20px;line-height:30px}
+  .pilH .pr{display:block;height:auto;padding:6px 0;font-size:34px;line-height:1.02}
+  .pilH .pr b{white-space:normal}
+  .pilH .pr small{width:auto;height:0;overflow:hidden;padding:0;font-size:14px;line-height:20px}
+  .pilH .pr.act small{height:auto;margin-top:8px}
+
+  /* ---------- Faixa ---------- */
+  #home-3 .band.b3.flow{height:260px}
+  #home-3 .band.b3 p{font-size:60px;line-height:56px}
+  #home-3 .band.b3 .pin{gap:16px}
+
+  /* ---------- First Look ---------- */
+  .look2.cream.ctaink{height:auto;padding:var(--gv) var(--gm)}
+  .look2.cream.ctaink .eyebrow{position:static;margin-bottom:28px}
+  .look2.cream.ctaink h2{position:static;width:auto;font-size:28px;line-height:1.1}
+  .look2 input.mail{min-width:200px}
+
+  /* ---------- imagem fullscreen ---------- */
+  .fullimg{height:72vw;min-height:300px}
+
+  /* ---------- Investidores ---------- */
+  .inv{height:auto;--ph:auto;padding:var(--gv) var(--gm)}
+  .inv h2{position:static;font-size:34px;line-height:1.02}
+  .inv ol{position:static;width:auto;margin-top:40px}
+  .inv li{grid-template-columns:36px 1fr;padding:14px 0 22px;font-size:18px;line-height:26px}
+  .inv li span{max-width:none}
+  .inv .panel{position:static;width:auto;height:auto;margin-top:32px;padding:20px 12px}
+  .inv .card{width:100%;height:auto}
+  .inv .btns{position:static;margin-top:24px;gap:8px}
+  .inv .btn{width:calc(50% - 4px);font-size:12px}
+
+  .tile{height:auto;min-height:84px;padding:12px 10px}
+  .tile b{font-size:24px;line-height:28px}
+  .tile i{letter-spacing:.1em}
+
+  /* ---------- Follow the build ---------- */
+  #home-3 .build3.buildH{height:auto;padding:var(--gv) 0}
+  .buildH>.eyebrow{position:static;margin:0 var(--gm) 24px}
+  #home-3 .build3.buildH .ttl{position:static;width:auto;margin:0 var(--gm) 36px;font-size:28px;line-height:1.05}
+  #home-3 .build3.buildH .track.t2{position:static}
+  .buildH .track.s3 .fig2{width:72vw}
+  .buildH .track.s3 .fig2 .ph{height:auto;aspect-ratio:316/400;--ch:56px}
+
+  /* ---------- Footer ---------- */
+  #home-3 .foot{position:relative;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:36px var(--gt);padding:var(--gv) var(--gm) var(--gv)}
+  #home-3 .foot::after{display:none}
+  .pg[data-fx="3"] .foot{position:relative}
+  #home-3 .foot>*{position:static!important}
+  #home-3 .foot h2{grid-column:1/-1;width:auto;font-size:56px;line-height:.95}
+  #home-3 .foot .fcol.c3{grid-column:1/-1}
+  #home-3 .foot .stamp{grid-column:1/-1;width:80px;height:78px;margin-top:8px}
+  #home-3 .foot .fbot{grid-column:1/-1;font-size:12px}
+  #home-3 .foot .fcol{font-size:13px}
+}
+
+/* ======================= MOBILE ≤600 ======================= */
+@media (max-width:600px){
+  .hero h1{font-size:min(9.1vw,12svh)}
+}
+
+/* ======================= TABLET 601–1023 ======================= */
+@media (min-width:601px) and (max-width:1023px){
+  .page,.navfix,.mnav{--gm:32px;--gt:32px;--gv:96px;--cw:calc((var(--W) - 2*var(--gm) - 5*var(--gt))/6)}
+  .mnav{--gm:32px}
+  .logo-svg{height:26px}
+  .hero{min-height:640px}
+  .hero .hero-t{bottom:200px}
+  .hero .lede{width:calc(var(--rail) + 3*var(--cs) - var(--gt));font-size:14px;line-height:21px}
+  .hero .scroll{display:flex;right:var(--gm);bottom:34px;font-size:12px}
+
+  .why{padding:var(--gv) var(--gm)}
+  .why .eyebrow{position:absolute;margin:0}
+  .why .wtop{min-height:0}
+  .why h2{margin-left:var(--rail);font-size:56px}
+  .wbot{display:grid;grid-template-columns:calc(var(--rail) - var(--gt)) 1fr;gap:0 var(--gt);margin-top:96px}
+  .wbot .wl{display:block}
+  .why .copy{font-size:17px;line-height:27px}
+  .stat b{font-size:50px}
+
+  #home-3 .rel3.relH{padding:var(--gv) var(--gm);display:grid;grid-template-columns:var(--rail) 1fr;column-gap:0}
+  #home-3 .rel3.relH>.eyebrow{grid-column:1;grid-row:1;margin:0;align-self:start;padding-top:28px}
+  #home-3 .rel3.relH .rlist{grid-column:2;grid-row:1}
+  #home-3 .rel3.relH .rrow,#home-3 .rel3.relH .rrow:first-child{font-size:44px;padding:22px 0 20px}
+  #home-3 .rel3.relH .rpic{grid-column:1;grid-row:2;margin-top:40px;aspect-ratio:3/4;width:calc(var(--rail) - var(--gt))}
+  #home-3 .rel3.relH .rdesc{grid-column:2;grid-row:2;margin-top:40px;font-size:18px;line-height:28px;align-self:end}
+
+  #home-3 .pil3.pilH{padding:var(--gv) var(--gm)}
+  .pilH{display:grid!important;grid-template-columns:var(--rail) 1fr}
+  .pilH>.eyebrow{grid-column:2;grid-row:1}
+  .pilH .pils2{grid-column:2;grid-row:2;margin-top:32px}
+  .pilH .pqrule{grid-column:1;grid-row:1;margin:0;width:calc(var(--rail) - var(--gt));align-self:start}
+  .pilH .pq{grid-column:1;grid-row:2;margin-top:32px;width:calc(var(--rail) - var(--gt));font-size:16px;line-height:24px}
+  .pilH .pr{font-size:46px}
+
+  #home-3 .band.b3.flow{height:380px}
+  #home-3 .band.b3 p{font-size:104px;line-height:96px}
+
+  .look2.cream.ctaink{padding:var(--gv) var(--gm);display:grid;grid-template-columns:var(--rail) 1fr}
+  .look2.cream.ctaink .eyebrow{grid-column:1;margin:0}
+  .look2.cream.ctaink h2{grid-column:2;font-size:38px}
+
+  .fullimg{height:56vw}
+
+  .inv{padding:var(--gv) var(--gm);display:grid;grid-template-columns:1fr 1fr;gap:0 var(--gt)}
+  .inv h2{grid-column:1/-1;font-size:56px}
+  .inv ol{grid-column:1;margin-top:56px}
+  .inv .panel{grid-column:2;margin-top:56px;padding:28px 16px}
+  .inv .btns{grid-column:1/-1;margin-top:32px}
+  .inv .btn{width:calc(var(--cw)*2 + var(--gt))}
+
+  #home-3 .build3.buildH{padding:var(--gv) 0}
+  .buildH>.eyebrow{margin:0 var(--gm) 20px}
+  #home-3 .build3.buildH .ttl{font-size:44px;margin:0 var(--gm) 48px;width:auto}
+  .buildH .track.s3 .fig2{width:calc(var(--cw)*3 + var(--gt)*2)}
+
+  #home-3 .foot{grid-template-columns:repeat(3,1fr);padding:var(--gv) var(--gm)}
+  #home-3 .foot h2{font-size:96px}
+  #home-3 .foot .fcol.c3{grid-column:auto}
+}
+
+/* grade (tecla G) por resolução */
+.gridov[data-c="6"] div{grid-template-columns:repeat(6,1fr)}
+.gridov[data-c="4"] div{grid-template-columns:repeat(4,1fr)}
+.gridov[data-c="6"] i:nth-child(n+7),.gridov[data-c="4"] i:nth-child(n+5){display:none}
+html.menu-open #cmt{display:none!important}
+
+/* 768–1023: gutter 24px (tablet largo) */
+@media (min-width:768px) and (max-width:1023px){
+  .page,.navfix{--gt:24px}
+}
+
+/* ===== ESCALA TIPOGRÁFICA (desktop ≥1024, base 1440) =====
+   Display 120/92% · H1 80/100% · H2 48/100% · H3 24/140% · Body 20/140%
+   Small 16/150% · Caption 14/140% · Label 12/130%  (letter-spacing: títulos -4%) */
+@media (min-width:1024px){
+  /* Display */
+  .page p.disp{font-size:calc(120*var(--fu))!important;line-height:.92!important}
+  /* H1 — lista Think ahead (era h2 24px herdando letter-spacing em px) */
+  .pilH .pr{line-height:1!important;letter-spacing:-.04em}
+  .pilH .pr b{margin-bottom:calc(-12.5*var(--u))}
+  /* H2 */
+  .page .look2 h2.ttl,.page h2.t48{line-height:1!important}
+  .page .rrow{line-height:1!important}
+  .page .tile b{font-size:calc(48*var(--fu))!important;line-height:1!important;letter-spacing:-.04em!important}
+  /* H3 */
+  .pilH .pq,.pilH.pcq .xq blockquote{line-height:1.4!important}
+  /* Body 20 */
+  .page :is(.xp,.xpar,.why .copy,.why .copy p,.rdesc,p.rv){line-height:1.4!important}
+  /* Small 16 */
+  .page .hero p.lede{font-size:calc(16*var(--fu))!important;line-height:1.5!important}
+  .pilH.pcq .xq .who{line-height:1.5!important}
+  .page :is(.xit em,.xr em){line-height:1.5!important}
+  .page .xit.big em{line-height:1!important}
+  /* Caption 14 */
+  .page :is(.eyebrow,.cnt,.fbot,.pr small,.fig2 figcaption.cap,.fig2 figcaption.cap b,.fig2 figcaption.cap span){line-height:1.4!important}
+  /* Label 12 (mockup do portal: 10/9 → 12) */
+  .card .lbl,.doc span.f,.tile i{font-size:calc(12*var(--fu))!important;line-height:1.3!important}
+  .inv li em{display:block;box-sizing:border-box;height:calc(34*var(--u));line-height:1.3!important;padding-top:calc(9.2*var(--u))}
+}
+/* contador da intro: 151 → 120 */
+.intro .ic{font-size:clamp(70px,8.333vw,160px)!important}
+/* lista de pilares agora é <div> (antes <h2>): mantém o word-spacing dos títulos */
+.pilH .pils2{word-spacing:.08em}
+.pilH .pils2 small{word-spacing:0}
+/* ===== Espaçamento vertical das seções (gerado por spt/gen.py) =====
+   topo/base = --sp: >1440 → 120px · 1280–1440 → 80→120 (linear) · <1280 → 80px · tablet 80px · mobile 56px */
+@media (min-width:1024px){.page{--sp:clamp(80px,calc(80px + (100vw - 1280px)*.25),120px)}}
+@media (min-width:1024px){
+  #home-3[data-page="home"] .pil3.pilH{height:calc(377.5*var(--u) + 2*var(--sp))}
+  #home-3[data-page="home"] .pil3.pilH > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .pil3.pilH > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .pil3.pilH > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .pil3.pilH > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .look2.cream.ctaink{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="home"] .look2.cream.ctaink > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .look2.cream.ctaink > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .inv{height:calc(937*var(--u) + 2*var(--sp))}
+  #home-3[data-page="home"] .inv > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .inv > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .inv > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .inv > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .build3.buildH{height:calc(621*var(--u) + 2*var(--sp))}
+  #home-3[data-page="home"] .build3.buildH > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .build3.buildH > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="home"] .build3.buildH > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin{height:calc(480*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(3){translate:0 calc(120*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xin > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .pil3.pilH.pcq{height:calc(377.5*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .pil3.pilH.pcq > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .pil3.pilH.pcq > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .pil3.pilH.pcq > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .pil3.pilH.pcq > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst{height:calc(578.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xst > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp{height:calc(263*var(--u) + var(--xph) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk{height:calc(450.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt{height:calc(263*var(--u) + var(--xph) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xhow{height:calc(450.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xhow > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xhow > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xhow > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .inv{height:calc(937*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .inv > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .inv > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .inv > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .inv > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo{height:calc(695*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.dk.xsp.xdemo > :nth-child(4){translate:0 calc(120*var(--u) - var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl{height:calc(502.3*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .look2.cream.ctaink.cta-c{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="investors"] .look2.cream.ctaink.cta-c > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="investors"] .look2.cream.ctaink.cta-c > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="portfolio"] .xs.cr.xnum{height:calc(384.6*var(--u) + 2*var(--sp))}
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="portfolio"] .xs.cr.xnum > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov{height:calc(760.9*var(--u) + 2*var(--sp))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .xs.cr.pjov > :nth-child(3){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk{height:calc(153.8*var(--u) + 2*var(--sp))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk > :nth-child(1){translate:0 calc(var(--sp) - 120*var(--u))}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk > :nth-child(2){translate:0 calc(var(--sp) - 120*var(--u))}
+  /* seções em fluxo */
+  .xgal{padding:calc(var(--sp) + 215*var(--u)) var(--x1) var(--sp)}
+  .xgal>.xh,.xgal>.eyebrow,.pjmore>.xh,.pjmore>.eyebrow{translate:0 calc(var(--sp) - 120*var(--u))}
+  .pjmore{padding:calc(var(--sp) + 215*var(--u)) var(--x1) var(--sp)}
+  .pjg{--pjpad:min(var(--sp),7svh)}
+}
+@media (min-width:1440px){
+  #home-3[data-page="home"] .look2.cream.ctaink{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+  #home-3[data-page="buyers"] .xs.dk.xst{height:calc(525.5*var(--u) + 2*var(--sp) + 52.8px)}
+  #home-3[data-page="buyers"] .xs.dk.xsp{height:calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px)}
+  #home-3[data-page="buyers"] .xs.dk.xsp > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp) + 22.5*(var(--u) - 1px))}
+  #home-3[data-page="buyers"] .xs.cr.xtrk{height:calc(393.9*var(--u) + 2*var(--sp) + 56.4px)}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt{height:calc(240.5*var(--u) + var(--xph) + 2*var(--sp) + 22.5px)}
+  #home-3[data-page="buyers"] .xs.cr.xsp.rt > :nth-child(5){translate:0 calc(72*var(--u) - var(--sp) + 22.5*(var(--u) - 1px))}
+  #home-3[data-page="buyers"] .look2.cream.ctaink.cta-c{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+  #home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px)}
+  #home-3[data-page="investors"] .xs.cr.xtrk.xtl{height:calc(457.3*var(--u) + 2*var(--sp) + 45.0px)}
+  #home-3[data-page="investors"] .look2.cream.ctaink.cta-c{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+  #home-3[data-page="portfolio"] .xs.cr.xnum{height:calc(345.0*var(--u) + 2*var(--sp) + 39.6px)}
+  #home-3[data-page="portfolio"] .look2.cream.ctaink.cta-c{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+  #home-3[data-page="project"] .xs.cr.pjov{height:calc(665.5*var(--u) + 2*var(--sp) + 95.4px)}
+  #home-3[data-page="project"] .look2.cream.ctaink.cta-c.cta-dk{height:calc(93.5*var(--u) + 2*var(--sp) + 60.3px)}
+}
+@media (max-width:1023px){.page{--sp:var(--gv)}}
+@media (min-width:601px) and (max-width:1023px){.page,.navfix,.mnav{--gv:80px}}
+/* xhow: o conteúdo não escala linearmente entre 1440 e 1920 (e uma linha quebra ~1847px) — compensa o vão inferior para 120px */
+@media (min-width:1441px) and (max-width:1800px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px + 0.07*(100vw - 1440px))}}
+@media (min-width:1801px) and (max-width:1846px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px + 25.3px + 0.067*(100vw - 1801px))}}
+@media (min-width:1847px) and (max-width:1919px){#home-3[data-page="investors"] .xs.cr.xhow{height:calc(293.4*var(--u) + 2*var(--sp) + 156.9px - 0.07*(1920px - 100vw))}}
+/* Investors "Everything about your investment…": título de 2 linhas → 80px até o conteúdo (era ~101px) */
+@media (min-width:1024px){
+  #home-3[data-page="investors"] .inv{height:calc(642*var(--u) + 160*var(--fu) + 80px + 2*var(--sp))}
+  #home-3[data-page="investors"] .inv ol,#home-3[data-page="investors"] .inv .panel{top:calc(120*var(--u) + 160*var(--fu) + 80px)}
+  #home-3[data-page="investors"] .inv .btns{top:calc(120*var(--u) + 160*var(--fu) + 80px + var(--ph) - min(calc(48*var(--u)),48px))}
+}
+@media (min-width:601px) and (max-width:1023px){
+  #home-3[data-page="investors"] .inv ol,#home-3[data-page="investors"] .inv .panel{margin-top:80px}
+}
+/* Buyers: seção do quote igual à da Home (mesmas alturas/posições) */
+@media (min-width:1024px){
+  #home-3[data-page="buyers"] .pil3.pilH{height:calc(377.5*var(--u) + 2*var(--sp))}
+  #home-3[data-page="buyers"] .pil3.pilH > :nth-child(1),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(2),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(3),#home-3[data-page="buyers"] .pil3.pilH > :nth-child(4){translate:0 calc(var(--sp) - 120*var(--u))}
+}

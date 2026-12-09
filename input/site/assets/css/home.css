@@ -1,0 +1,72 @@
+/* =========================================================
+   HOME — ajustes conforme o Figma (frame "Home" 262:213, 1440px)
+   Sobrepõe o que for diferente de V1/V3 nas seções reaproveitadas
+   ========================================================= */
+
+/* ---- 3 · Now releasing (lista de 6 linhas) ---- */
+#home-3 .rel3.relH>.eyebrow{position:absolute;left:var(--x1);top:calc(123*var(--vu));font-size:calc(14*var(--fu));line-height:calc(16*var(--fu))}
+#home-3 .rel3.relH .rlist{top:calc(80*var(--vu))}
+#home-3 .rel3.relH .rlist::before{background:var(--ink)}
+#home-3 .rel3.relH .rrow{height:calc(82*var(--vu));padding:calc(24*var(--vu)) 0 0;display:block;border-bottom:1px solid var(--ink-12);
+  font-size:calc(48*var(--fu));line-height:calc(33*var(--fu));font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
+#home-3 .rel3.relH .rrow:first-child{height:calc(98*var(--vu));padding-top:calc(40*var(--vu))}
+#home-3 .rel3.relH .rpic{bottom:calc(80*var(--vu));height:calc(320*var(--vu))}
+#home-3 .rel3.relH .rdesc{bottom:calc(80*var(--vu));width:var(--w3);height:calc(84*var(--vu));font-size:calc(20*var(--fu));line-height:calc(28*var(--fu));letter-spacing:-.01em;color:var(--grey)}
+#home-3 .rel3.relH .rdesc p{bottom:auto;top:0}
+#home-3 .rel3.relH .rdesc p.on{position:relative}
+
+/* ---- 4 · Pilares (fundo escuro, depoimento à esquerda) ---- */
+#home-3 .pil3.pilH{height:calc(587*var(--u))}
+.pilH .pqrule{position:absolute;left:var(--x1);top:calc(120*var(--u));width:var(--s3);height:1px;background:var(--cream-32)}
+.pilH .pq{position:absolute;left:var(--x1);top:calc(191*var(--u));width:var(--s3);font-size:calc(24*var(--fu));line-height:calc(34*var(--fu));font-weight:400}
+.pilH>.eyebrow{position:absolute;left:var(--x3);top:calc(120*var(--u));color:var(--cream)}
+.pilH .pils2{position:absolute;left:var(--x3);top:calc(193*var(--u));width:calc(var(--w4) + 1px);font-weight:600;text-transform:uppercase;letter-spacing:-.04em}
+.pilH .pr{display:flex;align-items:flex-end;gap:calc(8*var(--u));height:calc(73*var(--u));font-size:calc(80*var(--fu));line-height:calc(55*var(--fu));cursor:default}
+.pilH .pr b{font-weight:600;display:block;white-space:nowrap}
+.pilH .pr small{display:block;flex:none;width:calc(120*var(--u));opacity:0;transition:opacity .45s var(--ease-out);font-size:calc(14*var(--fu));line-height:calc(16*var(--fu));font-weight:400;text-transform:none;letter-spacing:0;padding-bottom:calc(2*var(--u))}
+.pilH .pils2.actgrp>.pr{opacity:.32;transition:opacity .5s var(--ease-out)}
+.pilH .pils2.actgrp>.pr.act{opacity:1}
+
+/* ---- 5 · Faixa (2 linhas em sentidos opostos) ---- */
+#home-3 .band.b3.flow{height:calc(500*var(--u))}
+#home-3 .band.b3 p{font-size:calc(120*var(--fu));line-height:calc(110*var(--fu));font-weight:600;text-transform:uppercase}
+#home-3 .band.b3 .pin{align-items:flex-start;justify-content:center;gap:calc(40*var(--u))}
+
+/* ---- 6 · First Look (fundo escuro, CTA laranja) ---- */
+.look2.cream.ctaink{background:var(--ink);color:var(--cream);height:calc(369*var(--u))}
+.look2.cream.ctaink h2{width:calc(var(--w4) + 1px)}
+.look2.cream.ctaink input.mail,.look2.cream.ctaink input.mail::placeholder{color:rgba(245,245,237,.4)}
+.look2.cream.ctaink input.mail:focus{color:var(--cream)}
+.look2.cream.ctaink .eyebrow{color:var(--cream)}
+
+/* ---- 9 · Follow the build ---- */
+#home-3 .build3.buildH{height:calc(801*var(--u))}
+#home-3 .build3.buildH .ttl{top:calc(120*var(--u))}
+#home-3 .build3.buildH .track.t2{top:calc(281*var(--u))}
+.buildH .fig2 figcaption.cap{display:none}
+.buildH>.eyebrow{position:absolute;left:var(--x1);top:calc(120*var(--u))}
+.buildH .ttl{left:var(--x3);width:calc(var(--w4) + 1px);top:calc(120*var(--u));line-height:calc(41*var(--fu))}
+.buildH .track.t2{top:calc(281*var(--u))}
+.buildH .track.s3 .fig2{width:var(--s3)}
+.buildH .track.s3 .fig2 .ph{height:calc(400*var(--u));--ch:calc(76*var(--u))}
+
+.pilH .pr.act small{opacity:1}
+.pilH .pils2{white-space:nowrap}
+#home-3 .rel3.relH .rdesc{justify-content:flex-end}
+
+/* ---- ajustes de revisão ---- */
+/* 2→3: remover a linha de cima (a de baixo é a borda da lista de projetos) */
+#home-3 .why::after{display:none}
+/* 3→4: transição simples, sem a seção de pilares sobrepondo a lista de projetos */
+#home-3 .rel3.relH{position:relative}
+#home-3 .rel3.relH::after{display:none}
+/* 4: textos menores dos pilares quebram em vez de sair da tela */
+.pilH .pr small{white-space:normal;flex:0 1 calc(120*var(--u));min-width:calc(88*var(--u));overflow-wrap:break-word}
+
+/* escala de texto: 24 destaque/cards · 20 parágrafo corrido · 16 apoio */
+@media (min-width:1024px){#home-3 .why .copy{font-size:calc(20*var(--fu));line-height:calc(30*var(--fu))}}
+
+/* unidade de fonte: igual a --u até 1440; de 1440 a 1920 cresce de 1x a 1,2x (em vez de 1,333x) */
+:root{--fu:calc(100vw/1440)}
+.page{--fu:min(calc(min(100cqw,1920px)/1440),calc(1px + (min(100cqw,1920px) - 1440px)*.2/480))}
+.navfix{--fu:min(calc(min(100vw,1920px)/1440),calc(1px + (min(100vw,1920px) - 1440px)*.2/480))}

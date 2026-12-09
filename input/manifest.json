@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "assets/css/home.css",
+      "kind": "css",
+      "sha256": "a96b2fa2fa1cf6496ba042af50d055abab72af82d17ce8629a23f1d508290206",
+      "split": null
+    },
+    {
+      "path": "assets/css/inner.css",
+      "kind": "css",
+      "sha256": "72e27895b8ce7c1c1f7ebc5be2bd8e8e6090c6391355442c8cb5a1594a21700e",
+      "split": null
+    },
+    {
+      "path": "assets/css/interactions.css",
+      "kind": "css",
+      "sha256": "bc3c8a56ee8fd45c347c865564bbbcb92c05bc1a481cd9a514f896fa112301b4",
+      "split": null
+    },
+    {
+      "path": "assets/css/pages.css",
+      "kind": "css",
+      "sha256": "0f41ca9a6868ca2a87634d9576dad3fc13f7bba17697e8d0c972d4b62691dbba",
+      "split": null
+    },
+    {
+      "path": "assets/css/responsive.css",
+      "kind": "css",
+      "sha256": "b64399d3db179df72dfa2a74f28005f03b8e3f518de2732bfae436033c42d543",
+      "split": null
+    },
+    {
+      "path": "assets/css/styles.css",
+      "kind": "css",
+      "sha256": "feba3360146d42ca45e70bed2a219a5e87011f85be97d94ca3730e919633931b",
+      "split": null
+    },
+    {
+      "path": "assets/fonts/archivo-latin-ext-wght.woff2",
+      "kind": "font",
+      "sha256": "ff4f17d21930e36d6d93baba663e624cb767afc3feebf7adaebd82242638de05",
+      "split": null
+    },
+    {
+      "path": "assets/fonts/archivo-latin-wght.woff2",
+      "kind": "font",
+      "sha256": "8f704806dbedeaaeca334b11ec348bc3ac3a439d6431544b3afb54f534ee4967",
+      "split": null
+    },
+    {
+      "path": "assets/img/fullimg-new.jpg",
+      "kind": "image",
+      "sha256": "ccfcbc648e6b27ba2ddf748b3c69a087dd94f714317c171453c6633977794e53",
+      "split": null
+    },
+    {
+      "path": "assets/img/hero-home.jpg",
+      "kind": "image",
+      "sha256": "54ef7696b8b618256e8c02b889301a6485cdabc413aadfa2a2c95b697b600ecf",
+      "split": null
+    },
+    {
+      "path": "assets/img/home-1.jpg",
+      "kind": "image",
+      "sha256": "0b5d57e3bd65189a0a0ec8728c32c5c21057c2cf6fac32de42f5a8081d0c2052",
+      "split": null
+    },
+    {
+      "path": "assets/img/home-2.jpg",
+      "kind": "image",
+      "sha256": "17af7a5a181ce9dfd72b17bbc59d4dcd15b0e126b3543d4e3da579f1fa92ae48",
+      "split": null
+    },
+    {
+      "path": "assets/img/home-3.jpg",
+      "kind": "image",
+      "sha256": "594cdc06afb8f661f9c0e4acb26fdaee1aba7b8a29f5a52350d25d7cad936f43",
+      "split": null
+    },
+    {
+      "path": "assets/img/interior-1.jpg",
+      "kind": "image",
+      "sha256": "0b5cd6b707de366393256c4cf4816d9ace291a330e72a3c3e2db6aa2bf9a0f17",
+      "split": null
+    },
+    {
+      "path": "assets/img/interior-2.jpg",
+      "kind": "image",
+      "sha256": "4e2f987676ed57f2294c7903fac361196005f0e57f763d931abff61dc88908fe",
+      "split": null
+    },
+    {
+      "path": "assets/img/interior-3.jpg",
+      "kind": "image",
+      "sha256": "b76d483979f6c834a0bb77ac8770b74d4f0a1dff657a9a415055c4cacbccf49f",
+      "split": null
+    },
+    {
+      "path": "assets/img/interior-4.jpg",
+      "kind": "image",
+      "sha256": "8e51dcf3d820127c69c361e036d5188f6b4b95b9fcb6d29ba5a394628ff8b719",
+      "split": null
+    },
+    {
+      "path": "assets/js/contact.js",
+      "kind": "script",
+      "sha256": "a88fa95a597b64ca0e86dea9c8a3387e85961e4e917d7b1c98ee5239aa54802c",
+      "split": null
+    },
+    {
+      "path": "assets/js/interactions.js",
+      "kind": "script",
+      "sha256": "c98ae6b750e7b4664c6d3b3803e87bf5541e2438db58496e18b127905959b92a",
+      "split": null
+    },
+    {
+      "path": "assets/js/project.js",
+      "kind": "script",
+      "sha256": "4b48d579383b034becc1fdb59c654a3f8f69836c8c7d436531e8193f424623b0",
+      "split": null
+    },
+    {
+      "path": "assets/js/viewport.js",
+      "kind": "script",
+      "sha256": "9f7f50c38f48be3683078ec7e64d69f520561db106060a9835346611a0e234d5",
+      "split": null
+    },
+    {
+      "path": "buyers.html",
+      "kind": "html",
+      "sha256": "a0e5843ff1a088c89009722f155beb8007f81ae5416c4841c7f75baed62c0e72",
+      "split": null
+    },
+    {
+      "path": "contact.html",
+      "kind": "html",
+      "sha256": "45d84e60b7917184c2c118fc9197aa762298bf71c088d51bd08d86dd1fbde558",
+      "split": null
+    },
+    {
+      "path": "index.html",
+      "kind": "html",
+      "sha256": "4496582e0ded8b64d16e3e120bdd56bf6d5d41a256a3d9b636e308486534e53e",
+      "split": null
+    },
+    {
+      "path": "investors.html",
+      "kind": "html",
+      "sha256": "b440e269586b2380139bd2592e72e6cbdbec71d660a73a166236419469d8098e",
+      "split": null
+    },
+    {
+      "path": "portfolio.html",
+      "kind": "html",
+      "sha256": "5c24d86a2477cf213ba130bffa3d43b2efda3e12e117c690ce55263d81f3458a",
+      "split": null
+    },
+    {
+      "path": "project.html",
+      "kind": "html",
+      "sha256": "01d75b3e800cdf06b0561af460937cf0fc48766d04e9702d6e4ee70579ab6faf",
+      "split": null
+    }
+  ]
+}
