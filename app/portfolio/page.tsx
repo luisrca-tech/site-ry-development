@@ -1,7 +1,7 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/portfolio/hero/Hero'
 import { Rel3 } from '@/components/site/portfolio/rel3/Rel3'
-import { Gallery } from '@/components/site/portfolio/gallery/Gallery'
+import { Xs2 } from '@/components/site/portfolio/xs-2/Xs2'
 import { Numbers } from '@/components/site/portfolio/numbers/Numbers'
 import { Cta } from '@/components/site/portfolio/cta/Cta'
 import { Footer } from '@/components/site/layout/footer/Footer'
@@ -17,7 +17,7 @@ export default function Portfolio() {
           <Hero />
           <Numbers />
           <Rel3 />
-          <Gallery />
+          <Xs2 />
           <Cta />
           <Footer />
         </div>
