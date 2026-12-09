@@ -1,0 +1,12 @@
+.xs.xoff { padding-bottom: calc(240*var(--u)); }
+.ocols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(16*var(--u)); font-size: calc(20*var(--fu)); line-height: 1.5; letter-spacing: -0.04em; color: var(--cream-64); }
+.ocols p { margin: 0px; }
+.ocols div p:nth-child(2) { margin-top: 1.5em; }
+.ocols div:first-child p:nth-child(2) { margin-top: 0px; }
+.ocols a { transition: color .3s var(--ease); }
+.ocols a:hover { color: var(--cream); }
+@media (max-width: 1023px) {
+  .xs.xoff { padding-bottom: var(--gv); }
+  .ocols { font-size: 16px; gap: 16px; }
+}
+@media (max-width: 600px) { .ocols { grid-template-columns: 1fr; gap: 24px; } }
