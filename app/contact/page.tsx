@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/contact/hero/Hero'
+import { Footer } from '@/components/site/layout/footer/Footer'
 import { Xs } from '@/components/site/contact/xs/Xs'
 import { Xs2 } from '@/components/site/contact/xs-2/Xs2'
 import { metadataPara } from '@/lib/naranja/metadata'
@@ -14,6 +15,7 @@ export default function Contact() {
           <Hero />
           <Xs />
           <Xs2 />
+          <Footer />
         </div>
       </div>
       <SmoothScroll />

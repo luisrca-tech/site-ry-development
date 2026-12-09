@@ -12,10 +12,10 @@ const EMAIL = 'hello@[domain TBC]'
 
 const LINKS = [
   { href: '/', rotulo: 'Home' },
-  { href: '#', rotulo: 'Investors' },
-  { href: '#', rotulo: 'Buyers' },
+  { href: '/investors', rotulo: 'Investors' },
+  { href: '/buyers', rotulo: 'Buyers' },
   { href: '/portfolio', rotulo: 'Portfolio' },
-  { href: '#', rotulo: 'Contact' },
+  { href: '/contact', rotulo: 'Contact' },
 ]
 
 function Roll({ texto }: { texto: string }) {
@@ -124,7 +124,7 @@ export function Footer() {
       const vh = window.innerHeight
       const prev = sec.previousElementSibling
       const topo = prev ? prev.getBoundingClientRect().bottom : sec.getBoundingClientRect().top
-      const p = Math.min(1, Math.max(0, (vh - topo) / Math.max(1, sec.offsetHeight)))
+      const p = Math.min(1, Math.max(0, (vh - topo) / Math.max(1, Math.min(sec.offsetHeight, vh))))
       sec.style.setProperty('--fd', (0.6 * (1 - p)).toFixed(3))
     }
     atualizar()
