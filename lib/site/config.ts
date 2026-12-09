@@ -38,6 +38,11 @@ export const site: ConfigSite = {
       "descricao": "Browse the Ry Development portfolio: featured and completed projects, with the numbers behind our work."
     },
     {
+      "rota": "/project",
+      "titulo": "Ry Development — The Baxter, 47 Hancock Avenue",
+      "descricao": "The Baxter, 47 Hancock Avenue, The Heights, Jersey City: 7 condominiums with 3–4 bedroom layouts, completed in 2022 by Ry Development."
+    },
+    {
       "rota": "/investors",
       "titulo": "Ry Development — Investors",
       "descricao": "Straight numbers, monthly updates and honest answers. See how Ry Development works with investors."
