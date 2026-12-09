@@ -20,7 +20,7 @@ export const site: ConfigSite = {
   "descricao": "Ry Development: real estate development and construction projects for investors and buyers.",
   "idioma": "en",
   "logo": null,
-  "og": null,
+  "og": "/og/compartilhamento.jpg",
   "cores": {
     "fundo": "#1f1202",
     "texto": "#f6f1ea",
