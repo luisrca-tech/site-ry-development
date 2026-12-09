@@ -3,7 +3,7 @@ import { Hero } from '@/components/site/portfolio/hero/Hero'
 import { Rel3 } from '@/components/site/portfolio/rel3/Rel3'
 import { Xs2 } from '@/components/site/portfolio/xs-2/Xs2'
 import { Numbers } from '@/components/site/portfolio/numbers/Numbers'
-import { Cta } from '@/components/site/portfolio/cta/Cta'
+import { Look2 } from '@/components/site/portfolio/look2/Look2'
 import { Footer } from '@/components/site/layout/footer/Footer'
 import { metadataPara } from '@/lib/naranja/metadata'
 
@@ -18,7 +18,7 @@ export default function Portfolio() {
           <Numbers />
           <Rel3 />
           <Xs2 />
-          <Cta />
+          <Look2 />
           <Footer />
         </div>
       </div>
