@@ -1,6 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/portfolio/hero/Hero'
-import { Featured } from '@/components/site/portfolio/featured/Featured'
+import { Rel3 } from '@/components/site/portfolio/rel3/Rel3'
 import { Gallery } from '@/components/site/portfolio/gallery/Gallery'
 import { Numbers } from '@/components/site/portfolio/numbers/Numbers'
 import { Cta } from '@/components/site/portfolio/cta/Cta'
@@ -16,7 +16,7 @@ export default function Portfolio() {
         <div className="pg on" id="home-3" data-page="portfolio" data-fx="3">
           <Hero />
           <Numbers />
-          <Featured />
+          <Rel3 />
           <Gallery />
           <Cta />
           <Footer />
