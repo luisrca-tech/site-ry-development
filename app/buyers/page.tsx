@@ -1,5 +1,6 @@
 import { SmoothScroll } from '@/components/naranja/SmoothScroll'
 import { Hero } from '@/components/site/buyers/hero/Hero'
+import { Fullimg } from '@/components/site/buyers/fullimg/Fullimg'
 import { Pil3 } from '@/components/site/buyers/pil3/Pil3'
 import { Xs } from '@/components/site/buyers/xs/Xs'
 import { Footer } from '@/components/site/layout/footer/Footer'
@@ -15,6 +16,7 @@ export default function Buyers() {
           <Hero />
           <Xs />
           <Pil3 />
+          <Fullimg />
           <Footer />
         </div>
       </div>
