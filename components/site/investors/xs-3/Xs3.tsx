@@ -23,7 +23,7 @@ const N = ITENS.length
 const MAX = Math.max(0, N - VISIVEIS)
 const pad = (n: number) => String(n).padStart(2, '0')
 
-function useRevelar<T extends HTMLElement>(): [RefObject<T | null>, string] {
+function useRevelar<T extends HTMLElement>(limiar = 0.12): [RefObject<T | null>, string] {
   const ref = useRef<T>(null)
   const [fase, setFase] = useState<'rv' | 'rv in' | ''>('rv')
   useEffect(() => {
@@ -41,14 +41,14 @@ function useRevelar<T extends HTMLElement>(): [RefObject<T | null>, string] {
         setFase('rv in')
         t = setTimeout(() => setFase(''), 1700)
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: limiar, rootMargin: '0px 0px -6% 0px' },
     )
     io.observe(el)
     return () => {
       io.disconnect()
       clearTimeout(t)
     }
-  }, [])
+  }, [limiar])
   return [ref, fase]
 }
 
@@ -241,7 +241,7 @@ export function Xs3() {
     }
   }, [])
 
-  const [rail, rvRail] = useRevelar<HTMLDivElement>()
+  const [rail, rvRail] = useRevelar<HTMLDivElement>(0.9)
 
   return (
     <section ref={sec} className={`xs cr xtrk xtl${noInicio ? ' at0' : ''}${noFim ? ' atend' : ''}`}>
