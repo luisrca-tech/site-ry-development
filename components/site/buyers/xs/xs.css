@@ -17,7 +17,6 @@
 .xin { height: calc(720*var(--u)); }
 .xin .xp { position: absolute; left: var(--x3); bottom: calc(120*var(--u)); width: var(--s5); font-size: calc(20*var(--fu)); line-height: 1.5; color: var(--ink-64); text-box: cap alphabetic; text-wrap: pretty; }
 .xin .xim { position: absolute; left: var(--x1); top: calc(360*var(--u)); width: var(--s3); height: calc(240*var(--u)); }
-.xin .xim img { transition: transform 1.4s var(--ease-out); }
 
 .xin .rv { opacity: 0; transform: translateY(calc(34*var(--u))); }
 .xin .rv.in { opacity: 1; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }

@@ -48,6 +48,8 @@ export function Xs() {
   const [eyebrow, rvEyebrow] = useRevelar<HTMLDivElement>()
   const [p, rvP] = useRevelar<HTMLParagraphElement>()
   const [im, rvIm] = useRevelar<HTMLDivElement>()
+  const iniciou = useRef(false)
+  const timerDone = useRef<ReturnType<typeof setTimeout>>(undefined)
   const [go, setGo] = useState(false)
   const [done, setDone] = useState(false)
   const [rotulo, setRotulo] = useState(ROTULO)
@@ -87,6 +89,10 @@ export function Xs() {
     const h = titulo.current
     if (!sec || !h) return
     const medir = () => {
+      if (window.innerWidth >= 1024) {
+        setLinhas(LINHAS_INICIAIS)
+        return
+      }
       const probe = document.createElement('h2')
       probe.className = 'disp ttl xh'
       probe.setAttribute('aria-hidden', 'true')
@@ -119,34 +125,35 @@ export function Xs() {
     return () => window.removeEventListener('resize', medir)
   }, [])
 
+  const nLinhas = linhas.length
   useEffect(() => {
-    const el = titulo.current
-    if (!el) return
+    const el = titulo.current?.lastElementChild
+    if (!el || iniciou.current) return
     if (prefereMenosMovimento() || !('IntersectionObserver' in window)) {
+      iniciou.current = true
       setGo(true)
       setDone(true)
       return
     }
-    let t: ReturnType<typeof setTimeout> | undefined
     const io = new IntersectionObserver(
       (es) => {
         if (!es[0]?.isIntersecting) return
         io.disconnect()
+        iniciou.current = true
         setGo(true)
-        t = setTimeout(() => setDone(true), 2600)
+        timerDone.current = setTimeout(() => setDone(true), 2600)
       },
       { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
     )
     io.observe(el)
-    return () => {
-      io.disconnect()
-      clearTimeout(t)
-    }
-  }, [])
+    return () => io.disconnect()
+  }, [nLinhas])
+
+  useEffect(() => () => clearTimeout(timerDone.current), [])
 
   return (
     <section className="xs cr xin" ref={secao}>
-      <div className={`eyebrow ${rvEyebrow}`.trim()} style={D0} ref={eyebrow}>
+      <div className={`eyebrow rvh ${rvEyebrow}`.trim()} style={D0} ref={eyebrow}>
         <svg className="sl" aria-hidden="true">
           <use href="#slash" />
         </svg>
@@ -154,16 +161,16 @@ export function Xs() {
       </div>
       <h2 className={`disp ttl xh sp${go ? ' go' : ''}${done ? ' done' : ''}`} ref={titulo}>
         {linhas.map((t, i) => (
-          <span className="ln" data-sp={i < linhas.length - 1 ? '1' : undefined} key={t}>
+          <span className="ln" data-sp={i < linhas.length - 1 ? '1' : undefined} key={i}>
             <span style={linha(i)}>{t}</span>
           </span>
         ))}
       </h2>
-      <p className={`xp ${rvP}`.trim()} style={D0} ref={p}>
+      <p className={`xp rvh ${rvP}`.trim()} style={D0} ref={p}>
         Homes that look like nothing else on the block, and hold up to real life — the stroller in
         the hallway, the tree in July, everyone needing the bathroom at once.
       </p>
-      <div className={`xim ph ${rvIm}`.trim()} style={D0} ref={im}>
+      <div className={`xim ph rvh ${rvIm}`.trim()} style={D0} ref={im}>
         {/* biome-ignore lint/performance/noImgElement: reference markup */}
         <img src="/assets/img/home-1.jpg" alt="" />
       </div>
