@@ -36,6 +36,8 @@ function useRevelar<T extends HTMLElement>(): [RefObject<T | null>, string] {
   return [ref, fase]
 }
 
+const ROTULO = 'Why we exist'
+const LETRAS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 const PALAVRAS = 'Homes should be cool. They should also work.'.split(' ')
 const LINHAS_INICIAIS = ['Homes should', 'be cool.', 'They should', 'also work.']
 
@@ -48,6 +50,37 @@ export function Xs() {
   const [im, rvIm] = useRevelar<HTMLDivElement>()
   const [go, setGo] = useState(false)
   const [done, setDone] = useState(false)
+  const [rotulo, setRotulo] = useState(ROTULO)
+
+  useEffect(() => {
+    const el = eyebrow.current
+    if (!el || prefereMenosMovimento() || !('IntersectionObserver' in window)) return
+    let raf = 0
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es[0]?.isIntersecting) return
+        io.disconnect()
+        const t0 = performance.now()
+        const f = (t: number) => {
+          const p = Math.min(1, (t - t0) / 900)
+          let out = ''
+          for (let i = 0; i < ROTULO.length; i++) {
+            const c = ROTULO[i]
+            out += c === ' ' || i < p * ROTULO.length ? c : LETRAS[Math.floor(Math.random() * 26)]
+          }
+          setRotulo(p < 1 ? out : ROTULO)
+          if (p < 1) raf = requestAnimationFrame(f)
+        }
+        f(t0)
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => {
+      io.disconnect()
+      cancelAnimationFrame(raf)
+    }
+  }, [eyebrow])
 
   useEffect(() => {
     const sec = secao.current
@@ -102,7 +135,7 @@ export function Xs() {
         setGo(true)
         t = setTimeout(() => setDone(true), 2600)
       },
-      { threshold: 0.1, rootMargin: '0px 0px -4% 0px' },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
     )
     io.observe(el)
     return () => {
@@ -117,7 +150,7 @@ export function Xs() {
         <svg className="sl" aria-hidden="true">
           <use href="#slash" />
         </svg>
-        Why we exist
+        {rotulo}
       </div>
       <h2 className={`disp ttl xh sp${go ? ' go' : ''}${done ? ' done' : ''}`} ref={titulo}>
         {linhas.map((t, i) => (

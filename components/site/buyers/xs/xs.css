@@ -8,6 +8,8 @@
 .ttl.done .ln { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .ln > span { transform: none !important; } }
 
+.pg > :not(.hero) { position: relative; z-index: 1; }
+.pg[data-fx="3"] > :not(.hero):not(.foot) { position: relative; z-index: 1; }
 .xs { position: relative; overflow: hidden; line-height: normal; }
 .xs.cr { background: var(--cream); color: var(--ink); }
 .xs > .eyebrow { position: absolute; left: var(--x1); top: calc(120*var(--u)); }
