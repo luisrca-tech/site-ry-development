@@ -88,7 +88,7 @@ export function Xpt() {
   }, [eyebrow])
 
   useEffect(() => {
-    const el = titulo.current?.lastElementChild
+    const el = titulo.current
     if (!el) return
     if (prefereMenosMovimento() || !('IntersectionObserver' in window)) {
       setGo(true)
