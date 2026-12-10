@@ -28,7 +28,7 @@
 
 .pjov .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; text-indent: 0; }
 .pjov .ln > span { display: block; transform: translateY(112%); transition-delay: calc(var(--i,0)*120ms); }
-.pjov .ttl.go .ln > span { transform: none; transition: transform 1.1s var(--ease-out) calc(var(--i,0)*120ms); }
+.pjov .ttl.go .ln:not(:last-child) > span, .pjov .ttl.go.gl .ln:last-child > span { transform: none; transition: transform 1.1s var(--ease-out) calc(var(--i,0)*120ms); }
 .pjov .ttl { text-indent: var(--ind,0); }
 .pjov .ttl * { text-indent: 0; }
 .pjov .ttl.done .ln { overflow: visible; }

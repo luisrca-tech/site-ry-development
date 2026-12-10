@@ -45,9 +45,8 @@ function useRevelar<T extends HTMLElement>(): [RefObject<T | null>, string] {
 }
 
 function Item({ n, t }: { n: string; t: string }) {
-  const [ref, fase] = useRevelar<HTMLLIElement>()
   return (
-    <li className={`rvh ${fase}`.trim()} style={D0} ref={ref}>
+    <li>
       <em>{n}</em>
       <span>{t}</span>
     </li>
@@ -57,15 +56,18 @@ function Item({ n, t }: { n: string; t: string }) {
 export function Xs() {
   const [eyebrow, rvEyebrow] = useRevelar<HTMLDivElement>()
   const [p, rvP] = useRevelar<HTMLParagraphElement>()
+  const [lista, rvL] = useRevelar<HTMLUListElement>()
   const titulo = useRef<HTMLHeadingElement>(null)
   const [go, setGo] = useState(false)
   const [done, setDone] = useState(false)
+  const [goLast, setGoLast] = useState(false)
 
   useEffect(() => {
     const el = titulo.current
     if (!el) return
     if (prefereMenosMovimento() || !('IntersectionObserver' in window)) {
       setGo(true)
+      setGoLast(true)
       setDone(true)
       return
     }
@@ -80,8 +82,19 @@ export function Xs() {
       { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
     )
     io.observe(el)
+    const ultima = el.lastElementChild
+    const io2 = new IntersectionObserver(
+      (es) => {
+        if (!es[0]?.isIntersecting) return
+        io2.disconnect()
+        setGoLast(true)
+      },
+      { threshold: 0.2, rootMargin: '0px 0px -8% 0px' },
+    )
+    if (ultima) io2.observe(ultima)
     return () => {
       io.disconnect()
+      io2.disconnect()
       clearTimeout(t)
     }
   }, [])
@@ -94,7 +107,7 @@ export function Xs() {
         </svg>
         Overview
       </div>
-      <h2 className={`disp ttl xh sp${go ? ' go' : ''}${done ? ' done' : ''}`} ref={titulo}>
+      <h2 className={`disp ttl xh sp${go ? ' go' : ''}${goLast ? ' gl' : ''}${done ? ' done' : ''}`} ref={titulo}>
         {LINHAS.map((t, i) => (
           <span className="ln" data-sp={i < LINHAS.length - 1 ? '1' : undefined} key={t}>
             <span style={linha(i)}>{t}</span>
@@ -106,7 +119,7 @@ export function Xs() {
           Seven condominiums on one Heights lot, each customised for its buyer during
           construction: layouts chosen on paper, walked while framed.
         </p>
-        <ul className="pjl">
+        <ul className={`pjl rvh ${rvL}`.trim()} style={D0} ref={lista}>
           {ITENS.map(([n, t]) => (
             <Item n={n} t={t} key={n} />
           ))}
