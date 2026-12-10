@@ -120,8 +120,3 @@ p, small { text-wrap: pretty; }
 @media (min-width: 601px) and (max-width: 1023px) { .pilH .pqrule { grid-area: 1 / 1; margin: 0; width: calc(var(--rail) - var(--gt)); align-self: start; } }
 @media (min-width: 601px) and (max-width: 1023px) { .pilH .pq { grid-area: 2 / 1; margin-top: 32px; width: calc(var(--rail) - var(--gt)); font-size: 16px; line-height: 24px; } }
 @media (min-width: 601px) and (max-width: 1023px) { .pilH .pr { font-size: 46px; } }
-
-.pilH .pils2.actgrp > .pr.rv:not(.in) { opacity: 0; transform: translateY(calc(34*var(--u))); }
-.pilH .pils2.actgrp > .pr.rv.in { opacity: 0.32; transform: none; transition: opacity .9s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: var(--d, 0ms); }
-.pilH .pils2.actgrp > .pr.rv.in.act { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .pilH .pils2.actgrp > .pr.rv:not(.in) { opacity: 0.32; transform: none; } }
