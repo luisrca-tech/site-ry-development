@@ -5,6 +5,8 @@
 .xpt > .xs.cr .xr { border-top: 1px solid rgba(31, 18, 2, 0.32); }
 .xpt > .xs.cr .xr .xd p { color: var(--ink-64); }
 .xpt > .xs.cr .xr .xtm { background: var(--ink); }
+.xpt > .xs.cr .xl.run .xr.act .xtm { animation: xtm 5.5s linear 0s 1 normal forwards running; }
+.xpt > .xs.cr .xl.hold .xr.act .xtm, .xpt > .xs.cr .xl.off .xr.act .xtm { animation-play-state: paused; }
 
 @media (min-width: 1024px) {
   .xpt > .xs.cr.xsp.rt .xim { left: var(--x1); }
