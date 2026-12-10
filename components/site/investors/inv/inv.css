@@ -41,6 +41,7 @@
   .inv { height: auto; --ph: auto; padding: var(--gv) var(--gm); }
   .page .inv h2 { position: static; font-size: 34px; line-height: 1.02; }
   .inv .ttl .ln, .inv .ttl .ln > span { display: inline; overflow: visible; padding: 0; margin: 0; transform: none !important; }
+  .inv .ttl .ln[data-sp]::after { content: " "; }
   .inv ol { position: static; width: auto; margin-top: 40px; }
   .inv li { grid-template-columns: 36px 1fr; padding: 14px 0 22px; font-size: 18px; line-height: 26px; }
   .inv li span { max-width: none; }
